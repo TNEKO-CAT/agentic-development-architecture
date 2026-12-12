@@ -31,4 +31,18 @@
 5. Structural UnitでPackage / Module / Component等を統一する理由、メリット、トレードオフ。
 6. XXX Verificationという名称を選んだ理由。
 
-回答は [concept-audit.md](concept-audit.md) と [proposals.md](proposals.md) に保存した。ユーザーはその後コンテキスト残量を質問し、設計情報の外部化を選択した。回答側の詳細提案に対する採否レビューはまだ行われていない。
+回答は [concept-audit.md](concept-audit.md) と [proposals.md](proposals.md) に保存した。コンテキスト残量への懸念から、採否レビューの途中で設計情報を外部化した。
+
+## 引き継ぎ後の追加レビュー
+
+旧回答の節番号は原文との照合ができない。以下は発言の要旨と、内容に基づく対応先。特に今回の6.2とUF-06の6.2は同一項目と仮定しない。判断の範囲は[意思決定台帳](../../governance/decisions.md)に記録する。
+
+| ID | 旧節 | 発言の要旨 | 対応先 |
+|---|---|---|---|
+| UF-12 | 今回の対話 | 4概念の区別に賛成。いずれもExternal Inputの種類として扱う | REV-01〜03 |
+| UF-13 | 2.2 | Acceptance CriterionとExternal Input Requestの「要注意」の理由を確認したい | C2、REV-02・16 |
+| UF-14 | 3.2 | アプリケーション全体に関係する副作用を考慮しつつ、Interfaceが副作用に依存しすぎて境界が曖昧になることを懸念 | Public Contract、GAP-06、REV-16 |
+| UF-15 | 5.1 | 分離自体に価値を感じないためKnowledge Ownershipを維持する | REV-04〜06 |
+| UF-16 | 6.2 | 設計手法を単独で完成させた後でProject Managementに落とし込み、連携する方がよいかもしれない | REV-07〜08、順序の提案 |
+| UF-17 | 7.4 | 要件から構築する点にPlatform Engineeringの側面がある | 文脈上はREV-09〜11と推定。「これら」の厳密な範囲は不明 |
+| UF-18 | 8 | 考え方を支持。不足は工程を戻し適切なフローで補う | 文脈上はAssuranceと推定。REV-13〜15の詳細一括承認は含まない |
