@@ -1,0 +1,79 @@
+# Codexへの引き継ぎ
+
+## 1. 現在地
+
+設計作業中。現行ベースラインは **v0.3**。ユーザーレビューとそれへの設計提案は保存済みだが、**v0.4には着手していない**。実装、正式なArtifact Schema、実行可能ハーネス、ダッシュボードの開発も未着手。
+
+ゴールは、Problem / Desire（課題・欲求）をApplication（利用可能なアプリケーション）へ変換するAgent-First開発体系。人間が決定すべきものだけをレビューし、Agentに内部の具体化・設計・実装・検証を委譲する。Information HidingとDeep Modulesをソフトウェア構造と開発プロセス自身に適用する。
+
+## 2. 読む順序
+
+| 優先 | ファイル | 目的 |
+|---|---|---|
+| 1 | [意思決定台帳](docs/governance/decisions.md) | ユーザーの明示方針と作業ベースラインの区別 |
+| 2 | [現行v0.3](docs/architecture/overview.md) | 2領域、5クラスタ、29プロセス、3ゲート、Control Plane |
+| 3 | [最新ユーザーレビュー](docs/reviews/v0.3/user-feedback.md) | 設計思想・要求・確認事項 |
+| 4 | [変更候補台帳](docs/reviews/v0.3/change-register.md) | REV-01〜16の採否・状態 |
+| 5 | [既知の欠落](docs/reviews/v0.3/known-gaps.md) | GAP-01〜13の未解決接続 |
+| 6 | [対応案](docs/reviews/v0.3/proposals.md) | 詳細な変更候補と根拠 |
+| 7 | [意味・粒度の監査](docs/reviews/v0.3/concept-audit.md) | 統合概念の妥当性・トレードオフ |
+| 8 | [現行データフロー図](docs/reviews/v0.3/dataflow.html) | 全体＋各クラスタ内の依存関係 |
+
+各クラスタの詳細は `docs/clusters/`、初期思想と歴史は `docs/history/`。必要な範囲だけ読み、過去の全コンテキストを毎回読み込まなくてよい。
+
+## 3. 次に決めたいこと（v0.4レビュー対応）
+
+以下は優先順の提案であり、まだ採否が決まっていない。ユーザーが次の設計対象を指定した場合は従う。
+
+| 議題 | 決めること | 関連 |
+|---|---|---|
+| Control Plane | Question / Gap / Request / Responseの分離、外部情報要求・意思決定・承認・変更・評価の分類、共通型の要否、ダッシュボードとの責務境界 | REV-01〜03、D-06〜07 |
+| Structural Engineering | KnowledgeとOwnershipの区別、Knowledge Discovery / Grouping / Boundary、ユーザー介入の粒度、Behaviorに基づく責務導出、Collaborationの生成元、境界と契約の反復、Structural Unitの種別保持 | REV-04〜06、GAP-04〜06 |
+| Project Management | WBS / Work Package / Task / Dependency Graphの分離、C4内か横断Orchestration Planeか、書き込み範囲・共有リソース・完了条件・安全な並列性 | REV-07〜08、GAP-07 |
+| Verification | 仕様側の合格条件と実行可能検証の区別、Method / Artifact / Oracle / Adapter / Evidenceの責務、検証資産の生成タイミング、実行結果と成果物バージョンの対応、失効、検証有効性 | REV-09〜12、GAP-08〜10 |
+| Assurance | C4との検証重複解消、Evidence Assessment、最終成果物の生成、追加検証、外部Evaluation、Release Policy、Readiness Reportと提供承認 | REV-13〜15、GAP-10〜13 |
+| 統合概念と残存GAP | Objective/Capability、Stakeholder/Actor、Concept、Interaction、Risk/EIR、Acceptance Criterionなど意味・粒度の差異、生成元の欠落 | REV-16、GAP-01〜03、concept-audit |
+| 統合チェック | 採否を反映した全クラスタの入出力・プロセス依存、ゲート数、共通契約・横断機構を再評価してv0.4のレビュー案を作る | 全REV/GAP |
+
+特にKnowledge中心設計ではユーザー介入を追加することと、必須確認回数を増やさないことの両立を検討する。並列性の議題ではWBSの網羅性と依存グラフの実行可能性を混同しない。Verificationの名称はユーザーの機械実行可能性の定義を守る。Agentの主観評価をEvidenceに置き換えない。
+
+## 4. v0.4対応の後に進めること
+
+この順序の大枠はユーザーが「今回の対応の後で」と指定したもの。具体的な順序は暫定。
+
+| 領域 | 定義するもの |
+|---|---|
+| Information Architecture | 情報要素の型・属性・関係・多重度、正本、導出と参照の区別 |
+| Artifact Schema | クラスタの正式な入出力、機械判読可能なSchema、版管理 |
+| Derivation / External Input Rules | 論理導出可能性、委譲判断、根拠、外部要求の条件 |
+| Entry / Exit / Evaluation Rules | 開始・完了条件、整合性チェック、自動判定 |
+| Authority Model / Control Plane | 権限、承認、回答、再承認、変更伝播、監査、実効的な書き込み制御 |
+| Orchestration | 作業管理・並列実行・競合・再計画・Agent割当 |
+| Verification Infrastructure | 実行契約、Adapter、Evidenceの有効性・完全性・再現性 |
+| Agent Protocol / Harness | クラスタ共通の状態遷移、例外、実行・検証の自動化 |
+| Workflow Scope / Tailoring | プロジェクト・機能・変更単位、規模に応じた工程の統合・省略 |
+| Dashboard | 外部入力、判断、承認、進捗、証跡を構造化して処理するWebサービス |
+
+## 5. 進め方
+
+1. 選択した議題の現行設計、ユーザー要求、対応案、未決事項を確認する。
+2. 代替案を入出力・レビュー負担・変更局所性・自動化・並列性の観点で比較する。外部からしか確定できない情報は要求する。
+3. ユーザーの確認が必要な判断をまとめ、承認前に確定仕様へ反映しない。ユーザーが委譲した判断は根拠付きで進める。
+4. 採否が決まれば対応するREV/GAPと関連クラスタ文書・データフローを更新する。未解決の接続は明記し、暗黙に補完しない。
+5. 変更単位でGitコミットを作り、変更理由・判断主体・関連IDを記録する。v0.4の承認後にタグを付ける。設計提案のコミットを承認記録と同一視しない。
+
+## 6. 最初にCodexへ渡す指示の例
+
+```text
+このリポジトリのAGENTS.mdとHANDOFF.mdを読み、v0.3の設計を引き継いでください。
+ユーザー明示方針、現行設計、未承認の提案、GAPを区別してください。
+まず現在地とv0.4で決めるべき事項を簡潔に整理し、私と設計レビューを進めてください。
+未承認の変更はv0.3正本に反映せず、提案として分離してください。
+必要な外部情報や私の意思決定が不足する場合は、根拠・影響・選択肢を添えて構造化して要求してください。
+決定後は関連文書を更新し、判断理由をGitコミットに残してください。
+この時点ではダッシュボードやハーネスの実装には着手しないでください。
+```
+
+## 7. この引き継ぎの制約
+
+会話の逐語録ではなく設計上の要点と判断経緯を再構成した。過去に実際のGitコミットが存在したわけではない。タグは当時の版を再構成した記録で、ユーザーによる全詳細の承認を意味しない。原文の図はHTMLとして保存した。過去の文献参照は設計の出典として記録しているが、新規の外部検証はしていない。
