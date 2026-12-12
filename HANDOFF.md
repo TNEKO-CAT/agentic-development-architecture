@@ -23,15 +23,15 @@
 
 ## 3. 次に決めたいこと（v0.4レビュー対応）
 
-以下は優先順の提案であり、まだ採否が決まっていない。ユーザーが次の設計対象を指定した場合は従う。
+追加レビューは[UF-12〜18](docs/reviews/v0.3/user-feedback.md)、判断は[D-14〜16](docs/governance/decisions.md)、改訂候補は[proposals.md](docs/reviews/v0.3/proposals.md)を参照。旧節番号の対応は内容から復元した。次は2.2の受け入れ条件と3.2の公開保証の範囲を同じ例で確認する案。PM連携を後に回す順序は未決。以下は残る論点。
 
 | 議題 | 決めること | 関連 |
 |---|---|---|
-| Control Plane | Question / Gap / Request / Responseの分離、外部情報要求・意思決定・承認・変更・評価の分類、共通型の要否、ダッシュボードとの責務境界 | REV-01〜03、D-06〜07 |
-| Structural Engineering | KnowledgeとOwnershipの区別、Knowledge Discovery / Grouping / Boundary、ユーザー介入の粒度、Behaviorに基づく責務導出、Collaborationの生成元、境界と契約の反復、Structural Unitの種別保持 | REV-04〜06、GAP-04〜06 |
+| Control Plane | External Inputの4種類を前提に、要求行為の分類、集約・解消条件、共通型の要否、ダッシュボードとの責務境界 | REV-01〜03、D-06〜07・14 |
+| Structural Engineering | Knowledge Ownershipを維持し、知識境界への介入の粒度、Behaviorに基づく責務導出、Collaborationの生成元、境界と契約の反復、Structural Unitの種別保持を検討 | REV-04〜06、D-15、GAP-04〜06 |
 | Project Management | WBS / Work Package / Task / Dependency Graphの分離、C4内か横断Orchestration Planeか、書き込み範囲・共有リソース・完了条件・安全な並列性 | REV-07〜08、GAP-07 |
 | Verification | 仕様側の合格条件と実行可能検証の区別、Method / Artifact / Oracle / Adapter / Evidenceの責務、検証資産の生成タイミング、実行結果と成果物バージョンの対応、失効、検証有効性 | REV-09〜12、GAP-08〜10 |
-| Assurance | C4との検証重複解消、Evidence Assessment、最終成果物の生成、追加検証、外部Evaluation、Release Policy、Readiness Reportと提供承認 | REV-13〜15、GAP-10〜13 |
+| Assurance | C4との検証重複解消、Evidence Assessment、最終成果物の生成、差し戻し経路、外部Evaluation、Release Policy、Assurance Reportと提供承認 | REV-13〜15、D-16、GAP-10〜13 |
 | 統合概念と残存GAP | Objective/Capability、Stakeholder/Actor、Concept、Interaction、Risk/EIR、Acceptance Criterionなど意味・粒度の差異、生成元の欠落 | REV-16、GAP-01〜03、concept-audit |
 | 統合チェック | 採否を反映した全クラスタの入出力・プロセス依存、ゲート数、共通契約・横断機構を再評価してv0.4のレビュー案を作る | 全REV/GAP |
 
