@@ -22,6 +22,10 @@
 | D-14 | Question、Information Gap、Request、ResponseをExternal Inputの4種類として区別する | UF-12。共通の分類を維持する。D-06の外部照会条件は維持し、共通型の採否は保留 |
 | D-15 | C3のKnowledge Ownershipを維持し、KnowledgeとOwnershipの独立要素への分離案は不採用 | UF-15。分離そのものに価値を認めないため。D-08の境界への介入や責務配置の手順は未決 |
 | D-16 | 不足を検出したら該当工程に差し戻し、適切なフローで補う | UF-18。不足を発見した場所で上位判断を代行しない。個別の差し戻し経路や提供ポリシーは未決 |
+| D-17 | External Inputの永続管理は外部に発行した全Requestと対応するResponseを対象にする | CP-01 B。重要度をLLMに判定させると記録範囲が揺れるため。内部で解決したQuestion・Information Gapは個別登録しない。成果物の根拠追跡は維持 |
+| D-18 | 共通のRequestにInformation、Decision、Approval、Change、Evaluationの5種類を設ける | CP-02 B。共通管理と求める行為の区別を両立する。正式Schemaは未決 |
+| D-19 | 個別のDecisionはその対象範囲で確定する。反映後の成果物全体は既存Gateで承認する | CP-04 C。同じ判断を繰り返さず、対象版への反映と全体整合性を確認する |
+| D-20 | 通常の回答はAIとの対話セッションを必要とせず、各依頼に直接回答できるようにする | CP-03。連続して判断できるようにする。回答の多重度、双方向の差し戻し方法は未決 |
 
 D-08〜11の具体的な工程・型・実行方式の採否は [変更候補台帳](../reviews/v0.3/change-register.md) を参照する。D-12は当面の進行順序であり、将来の情報モデル設計を禁止するものではない。
 
@@ -30,6 +34,6 @@ D-08〜11の具体的な工程・型・実行方式の採否は [変更候補台
 - v0.3の2領域、5クラスタ、29プロセス、3レビューゲート、Control Planeを現行設計案として保持する。
 - SDDを全体思想、BDD / DDD / RDD / ADD / Modular Design / TDD等を統合元として扱う。
 - SSOT、Traceability、Artifact-Driven、Human Authority、Evidence-Based、Deep Workflowを維持する設計案。
-- 最新レビューで指摘した問題は未修正。Orchestration Plane、Verification Infrastructure、Knowledge Boundaryの具体的な順序と介入方法、各種Requestの型は提案である。
+- 最新レビューで指摘した問題は未修正。Orchestration Plane、Verification Infrastructure、Knowledge Boundaryの具体的な順序と介入方法は提案。Requestの分類はD-18で決定し、具体的な型は未定義。
 
 次に新たな方針・採否が決まった場合は台帳と関連仕様を更新し、Gitコミットに判断理由と参照IDを残す。既存の判断を覆す場合は上書きだけで済ませず、変更理由と影響を記録する。

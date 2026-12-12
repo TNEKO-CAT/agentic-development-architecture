@@ -1,10 +1,10 @@
 # v0.3 — 次版への変更候補（未反映）
 
-[追加レビュー UF-12〜18](user-feedback.md)を踏まえた変更候補。採否は[変更候補台帳](change-register.md)、確定した方針は[意思決定台帳](../../governance/decisions.md)を参照。以下の手順・型・例は未承認。v0.3の正本と[現状図](dataflow.html)は維持する。
+[追加レビュー UF-12〜19](user-feedback.md)を踏まえた変更候補。採否は[変更候補台帳](change-register.md)、確定した方針は[意思決定台帳](../../governance/decisions.md)を参照。以下の具体的な手順・型・例は未承認。v0.3の正本と[現状図](dataflow.html)は維持する。
 
 ## A. Control Planeとダッシュボード（REV-01〜03）
 
-D-14を前提に、External Inputの種類と、Requestで相手に求める行為を別の軸で整理する案。
+External Inputの種類（D-14）、永続管理の範囲（D-17）、Requestで相手に求める行為（D-18）を区別する。通常は直接回答でき、個別決定と成果物の承認を区別する（D-19〜20）。回答数と差し戻し方式は未決。
 
 | External Inputの種類 | 表すもの | 請求書の例 |
 |---|---|---|
@@ -17,9 +17,9 @@ D-14を前提に、External Inputの種類と、Requestで相手に求める行�
 
 Execution Planeから構造化された要求をControl Planeへ提出し、API / EventでManagement Dashboardへ渡す。ユーザーの回答・承認をControl Planeで記録し、Agentの依存処理を再開する。
 
-| 候補となるRequest | 要求する行為 |
+| 共通Requestの分類（D-18） | 要求する行為 |
 |---|---|
-| External Input Request（現行名。ここでは情報提供を求める用法） | 事実・業務知識など外部情報の提供 |
+| Information Request | 事実・業務知識など外部情報の提供 |
 | Decision Request | 選択肢からの意思決定 |
 | Approval Request | 成果物・提案の承認 |
 | Change Request | 承認済み事項の変更許可 |
@@ -32,7 +32,7 @@ Execution Planeから構造化された要求をControl Planeへ提出し、API 
 ```yaml
 schema_version: "1.0"
 id: EIR-001
-type: external_input_request
+  type: information_request
 status: pending
 origin:
   cluster: behavior_engineering

@@ -4,9 +4,9 @@
 
 | ID | 対象 | 内容 | 状態 |
 |---|---|---|---|
-| REV-01 | Control Plane | 外部入力要求・回答・すべての承認事項の構造化 | 方針確定、詳細未決 |
-| REV-02 | Control Plane | External Inputの中でQuestion、Information Gap、Request、Responseを区別 | 方針確定（D-14）。発行・解決の詳細未決 |
-| REV-03 | Control Plane | Human Interaction Requestの共通化 | 提案 |
+| REV-01 | Control Plane | 外部依頼と回答の一律管理、個別決定と成果物承認の分離 | 方針確定（D-07・17・19） |
+| REV-02 | Control Plane | External Inputの4種類を区別し、通常は対話不要で回答 | D-14・17・20。回答数と差し戻しはCP-03で継続 |
+| REV-03 | Control Plane | 共通Requestと5種類の要求行為 | 分類確定（D-18）。正式Schemaは未決 |
 | REV-04 | Structural | KnowledgeとOwnershipの分離 | 不採用。Knowledge Ownershipを維持（D-15） |
 | REV-05 | Structural | Knowledge Ownershipの候補とBehavior由来の責務を照合し、配置とCollaborationを導出 | 提案（D-08・15、GAP-04〜06） |
 | REV-06 | Structural | Knowledgeに対するユーザー介入点 | ユーザー要求／具体設計は提案 |
