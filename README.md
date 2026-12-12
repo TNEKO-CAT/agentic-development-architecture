@@ -8,3 +8,5 @@
 
 - [v0.1 直列ワークフロー](docs/history/v0.1.md)
 - [v0.2 クラスタリング](docs/history/v0.2.md)
+- [v0.3 現行ベースライン](docs/architecture/overview.md)
+- [Control Plane](docs/governance/control-plane.md)
