@@ -7,3 +7,4 @@
 - [設計の出発点](docs/history/origin.md)
 
 - [v0.1 直列ワークフロー](docs/history/v0.1.md)
+- [v0.2 クラスタリング](docs/history/v0.2.md)
