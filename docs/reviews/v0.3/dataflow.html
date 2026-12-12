@@ -1,0 +1,1213 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agent-First v0.3 データフロー</title><style>*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#0f172a;font:15px/1.65 system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:28px}header,section{background:white;border:1px solid #dbe3ee;border-radius:12px;padding:22px;margin:0 0 18px}h1{font-size:28px;line-height:1.3;margin:0 0 12px}h2{font-size:21px;margin:0 0 8px}p{margin:8px 0 14px}nav a{display:inline-block;margin:4px 12px 4px 0;color:#1d4ed8}.graph{overflow:auto;border-top:1px solid #e2e8f0;padding-top:12px}.graph svg{display:block;max-width:none;height:auto}small{color:#475569}</style><main><header><h1>Agent-First Development Architecture v0.3</h1><p>クラスタ・プロセス間データフロー（現状の復元）</p><p><b>実線:</b> v0.3 の入出力表・公開契約に基づく依存。 <b style="color:#b45309">橙色の破線:</b> 明示されていない接続の復元・未定義入力・反復。 緑: 成果物。橙色のひし形: 承認境界。箱の出力欄は、そのプロセスが生成する情報。</p><small>レビューによる改訂は未反映。図中のIDは今回付与した参照用ラベル。横スクロールで全体を表示できます。</small><nav><a href="#s0">全体</a><a href="#s1">Intent</a><a href="#s2">Behavior</a><a href="#s3">Structural</a><a href="#s4">Implementation</a><a href="#s5">Assurance</a></nav></header><section id="s0"><h2>0. クラスタ全体</h2><p>主フローと再参照。Control Planeへの各クラスタからの要求・承認依頼・変更要求は横断的に発生するため、個別の戻り線は省略。</p><div class="graph"><svg width="793pt" height="899pt"
+ viewBox="0.00 0.00 793.34 899.41" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 882.13)">
+<title>G</title>
+<!-- X -->
+<g id="node1" class="node">
+<title>X</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="149.91" cy="-843.64" rx="149.81" ry="21.43"/>
+<text text-anchor="middle" x="149.91" y="-840.84" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">X &#160;Problem / Desire, Business Context</text>
+</g>
+<!-- C1 -->
+<g id="node2" class="node">
+<title>C1</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M233.41,-776.21C233.41,-776.21 66.41,-776.21 66.41,-776.21 60.41,-776.21 54.41,-770.21 54.41,-764.21 54.41,-764.21 54.41,-746.21 54.41,-746.21 54.41,-740.21 60.41,-734.21 66.41,-734.21 66.41,-734.21 233.41,-734.21 233.41,-734.21 239.41,-734.21 245.41,-740.21 245.41,-746.21 245.41,-746.21 245.41,-764.21 245.41,-764.21 245.41,-770.21 239.41,-776.21 233.41,-776.21"/>
+<text text-anchor="middle" x="149.91" y="-758.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">C1 &#160;Intent Engineering</text>
+<text text-anchor="middle" x="149.91" y="-746.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Requirements Specification</text>
+</g>
+<!-- X&#45;&gt;C1 -->
+<g id="edge1" class="edge">
+<title>X&#45;&gt;C1</title>
+<path fill="none" stroke="#64748b" d="M149.91,-822.16C149.91,-810.67 149.91,-796.18 149.91,-783.71"/>
+<polygon fill="#64748b" stroke="#64748b" points="152.43,-783.45 149.91,-776.25 147.39,-783.45 152.43,-783.45"/>
+</g>
+<!-- C2 -->
+<g id="node3" class="node">
+<title>C2</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M284.91,-688C284.91,-688 130.91,-688 130.91,-688 124.91,-688 118.91,-682 118.91,-676 118.91,-676 118.91,-658 118.91,-658 118.91,-652 124.91,-646 130.91,-646 130.91,-646 284.91,-646 284.91,-646 290.91,-646 296.91,-652 296.91,-658 296.91,-658 296.91,-676 296.91,-676 296.91,-682 290.91,-688 284.91,-688"/>
+<text text-anchor="middle" x="207.91" y="-670.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">C2 &#160;Behavior Engineering</text>
+<text text-anchor="middle" x="207.91" y="-658.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Application Specification</text>
+</g>
+<!-- C1&#45;&gt;C2 -->
+<g id="edge2" class="edge">
+<title>C1&#45;&gt;C2</title>
+<path fill="none" stroke="#64748b" d="M163.65,-733.78C171.6,-721.97 181.68,-706.99 190.21,-694.3"/>
+<polygon fill="#64748b" stroke="#64748b" points="192.33,-695.67 194.26,-688.28 188.15,-692.85 192.33,-695.67"/>
+<text text-anchor="middle" x="210.41" y="-708.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Requirements</text>
+</g>
+<!-- G1 -->
+<g id="node4" class="node">
+<title>G1</title>
+<path fill="#fff7ed" stroke="#c2410c" d="M196.27,-606.07C196.27,-606.07 100.54,-581.93 100.54,-581.93 94.72,-580.47 94.72,-577.53 100.54,-576.07 100.54,-576.07 196.27,-551.93 196.27,-551.93 202.09,-550.47 213.72,-550.47 219.54,-551.93 219.54,-551.93 315.27,-576.07 315.27,-576.07 321.09,-577.53 321.09,-580.47 315.27,-581.93 315.27,-581.93 219.54,-606.07 219.54,-606.07 213.72,-607.53 202.09,-607.53 196.27,-606.07"/>
+<text text-anchor="middle" x="207.91" y="-576.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">G1 &#160;Gate 1 仕様承認</text>
+</g>
+<!-- C2&#45;&gt;G1 -->
+<g id="edge3" class="edge">
+<title>C2&#45;&gt;G1</title>
+<path fill="none" stroke="#64748b" d="M207.91,-645.62C207.91,-636.91 207.91,-626.47 207.91,-616.51"/>
+<polygon fill="#64748b" stroke="#64748b" points="210.43,-616.22 207.91,-609.02 205.39,-616.22 210.43,-616.22"/>
+</g>
+<!-- C3 -->
+<g id="node5" class="node">
+<title>C3</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M315.41,-503C315.41,-503 136.41,-503 136.41,-503 130.41,-503 124.41,-497 124.41,-491 124.41,-491 124.41,-473 124.41,-473 124.41,-467 130.41,-461 136.41,-461 136.41,-461 315.41,-461 315.41,-461 321.41,-461 327.41,-467 327.41,-473 327.41,-473 327.41,-491 327.41,-491 327.41,-497 321.41,-503 315.41,-503"/>
+<text text-anchor="middle" x="225.91" y="-485.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">C3 &#160;Structural Engineering</text>
+<text text-anchor="middle" x="225.91" y="-473.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Software Design Specification</text>
+</g>
+<!-- G1&#45;&gt;C3 -->
+<g id="edge4" class="edge">
+<title>G1&#45;&gt;C3</title>
+<path fill="none" stroke="#64748b" d="M213.16,-550.27C215.56,-537.63 218.38,-522.72 220.76,-510.16"/>
+<polygon fill="#64748b" stroke="#64748b" points="223.24,-510.61 222.1,-503.07 218.29,-509.67 223.24,-510.61"/>
+<text text-anchor="middle" x="246.41" y="-523.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">承認済み仕様</text>
+</g>
+<!-- C4 -->
+<g id="node7" class="node">
+<title>C4</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M484.91,-309C484.91,-309 230.91,-309 230.91,-309 224.91,-309 218.91,-303 218.91,-297 218.91,-297 218.91,-279 218.91,-279 218.91,-273 224.91,-267 230.91,-267 230.91,-267 484.91,-267 484.91,-267 490.91,-267 496.91,-273 496.91,-279 496.91,-279 496.91,-297 496.91,-297 496.91,-303 490.91,-309 484.91,-309"/>
+<text text-anchor="middle" x="357.91" y="-291.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">C4 &#160;Implementation Engineering</text>
+<text text-anchor="middle" x="357.91" y="-279.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Application Candidate / Verification Evidence</text>
+</g>
+<!-- G1&#45;&gt;C4 -->
+<g id="edge7" class="edge">
+<title>G1&#45;&gt;C4</title>
+<path fill="none" stroke="#64748b" d="M243.09,-557.7C281.59,-535.49 337.91,-503 337.91,-503 337.91,-503 355.91,-415 355.91,-415 355.91,-415 362.91,-337 362.91,-337 362.91,-337 362.91,-327 362.91,-327 362.91,-327 362.32,-322.54 361.55,-316.68"/>
+<polygon fill="#64748b" stroke="#64748b" points="364.02,-316.14 360.58,-309.33 359.02,-316.8 364.02,-316.14"/>
+<text text-anchor="middle" x="374.91" y="-435.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">仕様を参照</text>
+</g>
+<!-- C5 -->
+<g id="node8" class="node">
+<title>C5</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M362.91,-221C362.91,-221 144.91,-221 144.91,-221 138.91,-221 132.91,-215 132.91,-209 132.91,-209 132.91,-191 132.91,-191 132.91,-185 138.91,-179 144.91,-179 144.91,-179 362.91,-179 362.91,-179 368.91,-179 374.91,-185 374.91,-191 374.91,-191 374.91,-209 374.91,-209 374.91,-215 368.91,-221 362.91,-221"/>
+<text text-anchor="middle" x="253.91" y="-203.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">C5 &#160;Assurance Engineering</text>
+<text text-anchor="middle" x="253.91" y="-191.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Release Candidate / Assurance Report</text>
+</g>
+<!-- G1&#45;&gt;C5 -->
+<g id="edge8" class="edge">
+<title>G1&#45;&gt;C5</title>
+<path fill="none" stroke="#64748b" d="M172.07,-557.85C122.46,-529.97 38.91,-483 38.91,-483 38.91,-483 38.91,-483 38.91,-287 38.91,-287 133.24,-249.27 196.94,-223.79"/>
+<polygon fill="#64748b" stroke="#64748b" points="198.02,-226.07 203.77,-221.05 196.15,-221.39 198.02,-226.07"/>
+<text text-anchor="middle" x="61.91" y="-382.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">仕様を参照</text>
+</g>
+<!-- G2 -->
+<g id="node6" class="node">
+<title>G2</title>
+<path fill="#fff7ed" stroke="#c2410c" d="M214.27,-412.07C214.27,-412.07 118.54,-387.93 118.54,-387.93 112.72,-386.47 112.72,-383.53 118.54,-382.07 118.54,-382.07 214.27,-357.93 214.27,-357.93 220.09,-356.47 231.72,-356.47 237.54,-357.93 237.54,-357.93 333.27,-382.07 333.27,-382.07 339.09,-383.53 339.09,-386.47 333.27,-387.93 333.27,-387.93 237.54,-412.07 237.54,-412.07 231.72,-413.53 220.09,-413.53 214.27,-412.07"/>
+<text text-anchor="middle" x="225.91" y="-382.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">G2 &#160;Gate 2 設計承認</text>
+</g>
+<!-- C3&#45;&gt;G2 -->
+<g id="edge5" class="edge">
+<title>C3&#45;&gt;G2</title>
+<path fill="none" stroke="#64748b" d="M225.91,-460.85C225.91,-449.74 225.91,-435.61 225.91,-422.62"/>
+<polygon fill="#64748b" stroke="#64748b" points="228.43,-422.33 225.91,-415.13 223.39,-422.33 228.43,-422.33"/>
+</g>
+<!-- G2&#45;&gt;C4 -->
+<g id="edge6" class="edge">
+<title>G2&#45;&gt;C4</title>
+<path fill="none" stroke="#64748b" d="M255.86,-362.44C276.08,-347.89 302.8,-328.66 323.83,-313.53"/>
+<polygon fill="#64748b" stroke="#64748b" points="325.51,-315.42 329.88,-309.17 322.56,-311.33 325.51,-315.42"/>
+<text text-anchor="middle" x="331.41" y="-329.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">承認済み設計</text>
+</g>
+<!-- G2&#45;&gt;C5 -->
+<g id="edge9" class="edge">
+<title>G2&#45;&gt;C5</title>
+<path fill="none" stroke="#64748b" d="M205.3,-359.86C186.6,-337.93 161.91,-309 161.91,-309 161.91,-309 161.91,-267 161.91,-267 161.91,-267 193.48,-244.35 219.64,-225.58"/>
+<polygon fill="#64748b" stroke="#64748b" points="221.42,-227.41 225.8,-221.16 218.48,-223.31 221.42,-227.41"/>
+<text text-anchor="middle" x="184.91" y="-285.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">設計を参照</text>
+</g>
+<!-- C4&#45;&gt;C5 -->
+<g id="edge10" class="edge">
+<title>C4&#45;&gt;C5</title>
+<path fill="none" stroke="#64748b" d="M333.52,-266.84C318.66,-254.54 299.55,-238.75 283.78,-225.7"/>
+<polygon fill="#64748b" stroke="#64748b" points="285.29,-223.68 278.14,-221.04 282.08,-227.57 285.29,-223.68"/>
+<text text-anchor="middle" x="353.41" y="-241.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Candidate / Evidence</text>
+</g>
+<!-- G3 -->
+<g id="node9" class="node">
+<title>G3</title>
+<path fill="#fff7ed" stroke="#c2410c" d="M242.27,-139.07C242.27,-139.07 146.54,-114.93 146.54,-114.93 140.72,-113.47 140.72,-110.53 146.54,-109.07 146.54,-109.07 242.27,-84.93 242.27,-84.93 248.09,-83.47 259.72,-83.47 265.54,-84.93 265.54,-84.93 361.27,-109.07 361.27,-109.07 367.09,-110.53 367.09,-113.47 361.27,-114.93 361.27,-114.93 265.54,-139.07 265.54,-139.07 259.72,-140.53 248.09,-140.53 242.27,-139.07"/>
+<text text-anchor="middle" x="253.91" y="-109.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">G3 &#160;Gate 3 提供承認</text>
+</g>
+<!-- C5&#45;&gt;G3 -->
+<g id="edge11" class="edge">
+<title>C5&#45;&gt;G3</title>
+<path fill="none" stroke="#64748b" d="M253.91,-178.62C253.91,-169.91 253.91,-159.47 253.91,-149.51"/>
+<polygon fill="#64748b" stroke="#64748b" points="256.43,-149.22 253.91,-142.02 251.39,-149.22 256.43,-149.22"/>
+</g>
+<!-- A -->
+<g id="node10" class="node">
+<title>A</title>
+<path fill="#ecfdf5" stroke="#059669" d="M287.91,-36C287.91,-36 219.91,-36 219.91,-36 213.91,-36 207.91,-30 207.91,-24 207.91,-24 207.91,-12 207.91,-12 207.91,-6 213.91,0 219.91,0 219.91,0 287.91,0 287.91,0 293.91,0 299.91,-6 299.91,-12 299.91,-12 299.91,-24 299.91,-24 299.91,-30 293.91,-36 287.91,-36"/>
+<text text-anchor="middle" x="253.91" y="-15.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">A &#160;Application</text>
+</g>
+<!-- G3&#45;&gt;A -->
+<g id="edge12" class="edge">
+<title>G3&#45;&gt;A</title>
+<path fill="none" stroke="#64748b" d="M253.91,-81.89C253.91,-69.54 253.91,-55.3 253.91,-43.5"/>
+<polygon fill="#64748b" stroke="#64748b" points="256.43,-43.34 253.91,-36.14 251.39,-43.34 256.43,-43.34"/>
+<text text-anchor="middle" x="270.91" y="-56.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Delivery</text>
+</g>
+<!-- EXT -->
+<g id="node11" class="node">
+<title>EXT</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="661.91" cy="-755.21" rx="96.75" ry="21.43"/>
+<text text-anchor="middle" x="661.91" y="-752.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">EXT &#160;外部情報・権限者</text>
+</g>
+<!-- CP -->
+<g id="node12" class="node">
+<title>CP</title>
+<path fill="#ecfdf5" stroke="#059669" d="M505.91,-864.64C505.91,-864.64 377.91,-864.64 377.91,-864.64 371.91,-864.64 365.91,-858.64 365.91,-852.64 365.91,-852.64 365.91,-834.64 365.91,-834.64 365.91,-828.64 371.91,-822.64 377.91,-822.64 377.91,-822.64 505.91,-822.64 505.91,-822.64 511.91,-822.64 517.91,-828.64 517.91,-834.64 517.91,-834.64 517.91,-852.64 517.91,-852.64 517.91,-858.64 511.91,-864.64 505.91,-864.64"/>
+<text text-anchor="middle" x="441.91" y="-846.84" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">CP &#160;Control Plane</text>
+<text text-anchor="middle" x="441.91" y="-834.84" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: EIR / 承認 / 変更制御</text>
+</g>
+<!-- EXT&#45;&gt;CP -->
+<g id="edge13" class="edge">
+<title>EXT&#45;&gt;CP</title>
+<path fill="none" stroke="#64748b" d="M643.34,-776.1C630.95,-789.38 616.91,-804.43 616.91,-804.43 616.91,-804.43 570.42,-814.58 525.37,-824.42"/>
+<polygon fill="#64748b" stroke="#64748b" points="524.65,-821.99 518.16,-825.99 525.73,-826.92 524.65,-821.99"/>
+<text text-anchor="middle" x="647.91" y="-797.23" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">回答・承認</text>
+</g>
+<!-- CP&#45;&gt;C1 -->
+<g id="edge15" class="edge">
+<title>CP&#45;&gt;C1</title>
+<path fill="none" stroke="#64748b" d="M365.79,-828.52C307.1,-817.63 235.91,-804.43 235.91,-804.43 235.91,-804.43 213.99,-792.14 192.28,-779.97"/>
+<polygon fill="#64748b" stroke="#64748b" points="193.39,-777.7 185.88,-776.38 190.93,-782.1 193.39,-777.7"/>
+<text text-anchor="middle" x="254.41" y="-797.23" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">外部情報</text>
+</g>
+<!-- CP&#45;&gt;C2 -->
+<g id="edge16" class="edge">
+<title>CP&#45;&gt;C2</title>
+<path fill="none" stroke="#64748b" d="M390.61,-822.64C366.9,-813.39 343.91,-804.43 343.91,-804.43 343.91,-804.43 306.91,-776.43 306.91,-776.43 306.91,-776.43 244.91,-706 244.91,-706 244.91,-706 239.57,-700.52 232.95,-693.72"/>
+<polygon fill="#64748b" stroke="#64748b" points="234.53,-691.74 227.71,-688.33 230.92,-695.25 234.53,-691.74"/>
+<text text-anchor="middle" x="325.41" y="-753.01" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">外部情報</text>
+</g>
+<!-- CP&#45;&gt;C3 -->
+<g id="edge17" class="edge">
+<title>CP&#45;&gt;C3</title>
+<path fill="none" stroke="#64748b" d="M423.12,-822.59C399.19,-797.06 360.91,-756.21 360.91,-756.21 360.91,-756.21 360.91,-756.21 360.91,-627 360.91,-627 337.91,-549 337.91,-549 337.91,-549 298.49,-525.77 266.42,-506.87"/>
+<polygon fill="#64748b" stroke="#64748b" points="267.6,-504.65 260.12,-503.16 265.04,-508.99 267.6,-504.65"/>
+<text text-anchor="middle" x="379.41" y="-664.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">外部情報</text>
+</g>
+<!-- CP&#45;&gt;C4 -->
+<g id="edge18" class="edge">
+<title>CP&#45;&gt;C4</title>
+<path fill="none" stroke="#64748b" d="M441.91,-822.59C441.91,-797.06 441.91,-756.21 441.91,-756.21 441.91,-756.21 441.91,-756.21 441.91,-384 441.91,-384 405.41,-342.72 380.53,-314.58"/>
+<polygon fill="#64748b" stroke="#64748b" points="382.38,-312.87 375.72,-309.15 378.6,-316.21 382.38,-312.87"/>
+<text text-anchor="middle" x="469.41" y="-576.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">環境・データ</text>
+</g>
+<!-- CP&#45;&gt;C5 -->
+<g id="edge19" class="edge">
+<title>CP&#45;&gt;C5</title>
+<path fill="none" stroke="#64748b" d="M462.55,-822.59C488.84,-797.06 530.91,-756.21 530.91,-756.21 530.91,-756.21 530.91,-756.21 530.91,-287 530.91,-287 507.91,-267 507.91,-267 507.91,-267 402.91,-239 402.91,-239 402.91,-239 372.68,-231.29 339.46,-222.82"/>
+<polygon fill="#64748b" stroke="#64748b" points="339.93,-220.34 332.33,-221 338.69,-225.22 339.93,-220.34"/>
+<text text-anchor="middle" x="571.91" y="-523.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">利用評価・運用条件</text>
+</g>
+<!-- CP&#45;&gt;EXT -->
+<g id="edge14" class="edge">
+<title>CP&#45;&gt;EXT</title>
+<path fill="none" stroke="#64748b" d="M497.39,-822.64C523.04,-813.39 547.91,-804.43 547.91,-804.43 547.91,-804.43 581.51,-790.21 612.23,-777.22"/>
+<polygon fill="#64748b" stroke="#64748b" points="613.48,-779.43 619.13,-774.3 611.52,-774.79 613.48,-779.43"/>
+<text text-anchor="middle" x="578.41" y="-797.23" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">要求</text>
+</g>
+</g>
+</svg>
+</div></section><section id="s1"><h2>1. Intent Engineering</h2><p>Risk は v0.3 の統合要素表にあるが、生成プロセスが未定義のため線を追加していない。</p><div class="graph"><svg width="632pt" height="493pt"
+ viewBox="0.00 0.00 632.09 493.41" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 476.13)">
+<title>G</title>
+<!-- X -->
+<g id="node1" class="node">
+<title>X</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="152.03" cy="-437.64" rx="152.06" ry="21.43"/>
+<text text-anchor="middle" x="152.03" y="-434.84" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">X &#160;Problem / Desire / Business Context</text>
+</g>
+<!-- I1 -->
+<g id="node3" class="node">
+<title>I1</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M223.03,-379.43C223.03,-379.43 81.03,-379.43 81.03,-379.43 75.03,-379.43 69.03,-373.43 69.03,-367.43 69.03,-367.43 69.03,-349.43 69.03,-349.43 69.03,-343.43 75.03,-337.43 81.03,-337.43 81.03,-337.43 223.03,-337.43 223.03,-337.43 229.03,-337.43 235.03,-343.43 235.03,-349.43 235.03,-349.43 235.03,-367.43 235.03,-367.43 235.03,-373.43 229.03,-379.43 223.03,-379.43"/>
+<text text-anchor="middle" x="152.03" y="-361.63" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">I1 &#160;Intent Resolution</text>
+<text text-anchor="middle" x="152.03" y="-349.63" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Objective, Stakeholder</text>
+</g>
+<!-- X&#45;&gt;I1 -->
+<g id="edge1" class="edge">
+<title>X&#45;&gt;I1</title>
+<path fill="none" stroke="#64748b" d="M152.03,-416.35C152.03,-407.4 152.03,-396.73 152.03,-387.06"/>
+<polygon fill="#64748b" stroke="#64748b" points="154.55,-386.78 152.03,-379.58 149.51,-386.78 154.55,-386.78"/>
+</g>
+<!-- U -->
+<g id="node2" class="node">
+<title>U</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="328.03" cy="-270.21" rx="104.8" ry="21.43"/>
+<text text-anchor="middle" x="328.03" y="-267.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">U &#160;現状・利用環境・制約</text>
+</g>
+<!-- I2 -->
+<g id="node4" class="node">
+<title>I2</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M178.03,-203C178.03,-203 64.03,-203 64.03,-203 58.03,-203 52.03,-197 52.03,-191 52.03,-191 52.03,-173 52.03,-173 52.03,-167 58.03,-161 64.03,-161 64.03,-161 178.03,-161 178.03,-161 184.03,-161 190.03,-167 190.03,-173 190.03,-173 190.03,-191 190.03,-191 190.03,-197 184.03,-203 178.03,-203"/>
+<text text-anchor="middle" x="121.03" y="-185.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">I2 &#160;Value Definition</text>
+<text text-anchor="middle" x="121.03" y="-173.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Success Criterion</text>
+</g>
+<!-- U&#45;&gt;I2 -->
+<g id="edge2" class="edge">
+<title>U&#45;&gt;I2</title>
+<path fill="none" stroke="#64748b" d="M289.86,-250.43C262.34,-236.9 230.03,-221 230.03,-221 230.03,-221 209.01,-213.67 185.44,-205.46"/>
+<polygon fill="#64748b" stroke="#64748b" points="186.03,-202.99 178.4,-203 184.37,-207.75 186.03,-202.99"/>
+<text text-anchor="middle" x="258.53" y="-223.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">現状</text>
+</g>
+<!-- I4 -->
+<g id="node6" class="node">
+<title>I4</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M484.03,-203C484.03,-203 360.03,-203 360.03,-203 354.03,-203 348.03,-197 348.03,-191 348.03,-191 348.03,-173 348.03,-173 348.03,-167 354.03,-161 360.03,-161 360.03,-161 484.03,-161 484.03,-161 490.03,-161 496.03,-167 496.03,-173 496.03,-173 496.03,-191 496.03,-191 496.03,-197 490.03,-203 484.03,-203"/>
+<text text-anchor="middle" x="422.03" y="-185.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">I4 &#160;Constraint Resolution</text>
+<text text-anchor="middle" x="422.03" y="-173.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Scope, Constraint</text>
+</g>
+<!-- U&#45;&gt;I4 -->
+<g id="edge6" class="edge">
+<title>U&#45;&gt;I4</title>
+<path fill="none" stroke="#64748b" d="M349.83,-249.22C363.14,-237.01 380.28,-221.29 394.52,-208.23"/>
+<polygon fill="#64748b" stroke="#64748b" points="396.42,-209.91 400.02,-203.19 393.01,-206.2 396.42,-209.91"/>
+<text text-anchor="middle" x="395.53" y="-223.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">利用環境</text>
+</g>
+<!-- I5 -->
+<g id="node7" class="node">
+<title>I5</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M356.03,-115C356.03,-115 222.03,-115 222.03,-115 216.03,-115 210.03,-109 210.03,-103 210.03,-103 210.03,-85 210.03,-85 210.03,-79 216.03,-73 222.03,-73 222.03,-73 356.03,-73 356.03,-73 362.03,-73 368.03,-79 368.03,-85 368.03,-85 368.03,-103 368.03,-103 368.03,-109 362.03,-115 356.03,-115"/>
+<text text-anchor="middle" x="289.03" y="-97.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">I5 &#160;Quality Definition</text>
+<text text-anchor="middle" x="289.03" y="-85.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Quality Requirement</text>
+</g>
+<!-- U&#45;&gt;I5 -->
+<g id="edge9" class="edge">
+<title>U&#45;&gt;I5</title>
+<path fill="none" stroke="#64748b" d="M319.47,-248.99C311.24,-229.52 300.03,-203 300.03,-203 300.03,-203 295.08,-154.4 291.82,-122.4"/>
+<polygon fill="#64748b" stroke="#64748b" points="294.31,-121.97 291.07,-115.06 289.29,-122.48 294.31,-121.97"/>
+<text text-anchor="middle" x="318.53" y="-179.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">利用環境</text>
+</g>
+<!-- I1&#45;&gt;I2 -->
+<g id="edge3" class="edge">
+<title>I1&#45;&gt;I2</title>
+<path fill="none" stroke="#64748b" d="M145.92,-337.27C140.04,-317.86 132.03,-291.43 132.03,-291.43 132.03,-291.43 127.08,-242.63 123.82,-210.51"/>
+<polygon fill="#64748b" stroke="#64748b" points="126.31,-210.05 123.07,-203.14 121.29,-210.56 126.31,-210.05"/>
+<text text-anchor="middle" x="152.03" y="-268.01" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Objective</text>
+</g>
+<!-- I3 -->
+<g id="node5" class="node">
+<title>I3</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M585.53,-291.21C585.53,-291.21 466.53,-291.21 466.53,-291.21 460.53,-291.21 454.53,-285.21 454.53,-279.21 454.53,-279.21 454.53,-261.21 454.53,-261.21 454.53,-255.21 460.53,-249.21 466.53,-249.21 466.53,-249.21 585.53,-249.21 585.53,-249.21 591.53,-249.21 597.53,-255.21 597.53,-261.21 597.53,-261.21 597.53,-279.21 597.53,-279.21 597.53,-285.21 591.53,-291.21 585.53,-291.21"/>
+<text text-anchor="middle" x="526.03" y="-273.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">I3 &#160;Capability Derivation</text>
+<text text-anchor="middle" x="526.03" y="-261.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Capability</text>
+</g>
+<!-- I1&#45;&gt;I3 -->
+<g id="edge4" class="edge">
+<title>I1&#45;&gt;I3</title>
+<path fill="none" stroke="#64748b" d="M235.31,-338.6C321.62,-319.09 444.03,-291.43 444.03,-291.43 444.03,-291.43 445.18,-291.14 447.2,-290.64"/>
+<polygon fill="#64748b" stroke="#64748b" points="448.03,-293.04 454.41,-288.87 446.82,-288.14 448.03,-293.04"/>
+<text text-anchor="middle" x="404.53" y="-312.23" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Objective, Stakeholder</text>
+</g>
+<!-- I1&#45;&gt;I5 -->
+<g id="edge7" class="edge">
+<title>I1&#45;&gt;I5</title>
+<path fill="none" stroke="#64748b" d="M158.44,-337.27C164.62,-317.86 173.03,-291.43 173.03,-291.43 173.03,-291.43 185.03,-221 185.03,-221 185.03,-221 201.03,-203 201.03,-203 201.03,-203 241.98,-152.74 268.01,-120.8"/>
+<polygon fill="#64748b" stroke="#64748b" points="270.09,-122.23 272.68,-115.06 266.18,-119.05 270.09,-122.23"/>
+<text text-anchor="middle" x="205.03" y="-223.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Objective</text>
+</g>
+<!-- O -->
+<g id="node8" class="node">
+<title>O</title>
+<path fill="#ecfdf5" stroke="#059669" d="M365.03,-36C365.03,-36 213.03,-36 213.03,-36 207.03,-36 201.03,-30 201.03,-24 201.03,-24 201.03,-12 201.03,-12 201.03,-6 207.03,0 213.03,0 213.03,0 365.03,0 365.03,0 371.03,0 377.03,-6 377.03,-12 377.03,-12 377.03,-24 377.03,-24 377.03,-30 371.03,-36 365.03,-36"/>
+<text text-anchor="middle" x="289.03" y="-15.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">O &#160;Requirements Specification</text>
+</g>
+<!-- I1&#45;&gt;O -->
+<g id="edge10" class="edge">
+<title>I1&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M120.61,-337.21C81,-311.73 18.03,-271.21 18.03,-271.21 18.03,-271.21 18.03,-271.21 18.03,-93 18.03,-93 139.07,-59.95 219.36,-38.02"/>
+<polygon fill="#64748b" stroke="#64748b" points="220.23,-40.4 226.51,-36.07 218.91,-35.54 220.23,-40.4"/>
+</g>
+<!-- I2&#45;&gt;O -->
+<g id="edge11" class="edge">
+<title>I2&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M135.52,-160.94C158.07,-129.71 199.03,-73 199.03,-73 199.03,-73 228.91,-55.07 254.23,-39.88"/>
+<polygon fill="#64748b" stroke="#64748b" points="255.67,-41.95 260.55,-36.09 253.08,-37.63 255.67,-41.95"/>
+</g>
+<!-- I3&#45;&gt;I4 -->
+<g id="edge5" class="edge">
+<title>I3&#45;&gt;I4</title>
+<path fill="none" stroke="#64748b" d="M496.72,-249.21C483.17,-239.97 470.03,-231 470.03,-231 470.03,-231 458.92,-219.89 447.39,-208.37"/>
+<polygon fill="#64748b" stroke="#64748b" points="448.98,-206.39 442.11,-203.08 445.42,-209.95 448.98,-206.39"/>
+<text text-anchor="middle" x="491.53" y="-223.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Capability</text>
+</g>
+<!-- I3&#45;&gt;O -->
+<g id="edge12" class="edge">
+<title>I3&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M522.5,-249.11C517,-217.82 507.03,-161 507.03,-161 507.03,-161 404.03,-73 404.03,-73 404.03,-73 365.03,-54 365.03,-54 365.03,-54 349.75,-46.97 332.9,-39.2"/>
+<polygon fill="#64748b" stroke="#64748b" points="333.73,-36.81 326.14,-36.09 331.62,-41.39 333.73,-36.81"/>
+</g>
+<!-- I4&#45;&gt;I5 -->
+<g id="edge8" class="edge">
+<title>I4&#45;&gt;I5</title>
+<path fill="none" stroke="#64748b" d="M384.45,-160.89C367.42,-151.77 351.03,-143 351.03,-143 351.03,-143 336.16,-131.49 320.99,-119.74"/>
+<polygon fill="#64748b" stroke="#64748b" points="322.2,-117.49 314.96,-115.08 319.11,-121.48 322.2,-117.49"/>
+<text text-anchor="middle" x="373.03" y="-135.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Constraint</text>
+</g>
+<!-- I4&#45;&gt;O -->
+<g id="edge13" class="edge">
+<title>I4&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M414.04,-160.94C401.61,-129.71 379.03,-73 379.03,-73 379.03,-73 349.15,-55.07 323.82,-39.88"/>
+<polygon fill="#64748b" stroke="#64748b" points="324.98,-37.63 317.5,-36.09 322.38,-41.95 324.98,-37.63"/>
+</g>
+<!-- I5&#45;&gt;O -->
+<g id="edge14" class="edge">
+<title>I5&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M289.03,-72.78C289.03,-63.73 289.03,-52.98 289.03,-43.48"/>
+<polygon fill="#64748b" stroke="#64748b" points="291.55,-43.39 289.03,-36.19 286.51,-43.39 291.55,-43.39"/>
+</g>
+</g>
+</svg>
+</div></section><section id="s2"><h2>2. Behavior Engineering</h2><p>仕様は累積型で C1 の要素も参照する。B6 の入力は全成果物。Actor の出所と Interaction の種別は未定義。</p><div class="graph"><svg width="831pt" height="590pt"
+ viewBox="0.00 0.00 831.03 589.99" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 572.71)">
+<title>G</title>
+<!-- R -->
+<g id="node1" class="node">
+<title>R</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="134.35" cy="-534.21" rx="134.2" ry="21.43"/>
+<text text-anchor="middle" x="134.35" y="-531.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">R &#160;C1 Requirements Specification</text>
+</g>
+<!-- B1 -->
+<g id="node3" class="node">
+<title>B1</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M742.35,-467C742.35,-467 498.35,-467 498.35,-467 492.35,-467 486.35,-461 486.35,-455 486.35,-455 486.35,-437 486.35,-437 486.35,-431 492.35,-425 498.35,-425 498.35,-425 742.35,-425 742.35,-425 748.35,-425 754.35,-431 754.35,-437 754.35,-437 754.35,-455 754.35,-455 754.35,-461 748.35,-467 742.35,-467"/>
+<text text-anchor="middle" x="620.35" y="-449.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">B1 &#160;Semantic Discovery</text>
+<text text-anchor="middle" x="620.35" y="-437.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Concept, Rule, Invariant, Semantic Context</text>
+</g>
+<!-- R&#45;&gt;B1 -->
+<g id="edge1" class="edge">
+<title>R&#45;&gt;B1</title>
+<path fill="none" stroke="#64748b" d="M227.78,-518.88C298.43,-508.03 383.35,-495 383.35,-495 383.35,-495 451.2,-481.26 514.29,-468.48"/>
+<polygon fill="#64748b" stroke="#64748b" points="515,-470.91 521.56,-467.01 514,-465.97 515,-470.91"/>
+<text text-anchor="middle" x="458.85" y="-487.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Requirements</text>
+</g>
+<!-- B2 -->
+<g id="node4" class="node">
+<title>B2</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M415.35,-467C415.35,-467 283.35,-467 283.35,-467 277.35,-467 271.35,-461 271.35,-455 271.35,-455 271.35,-437 271.35,-437 271.35,-431 277.35,-425 283.35,-425 283.35,-425 415.35,-425 415.35,-425 421.35,-425 427.35,-431 427.35,-437 427.35,-437 427.35,-455 427.35,-455 427.35,-461 421.35,-467 415.35,-467"/>
+<text text-anchor="middle" x="349.35" y="-449.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">B2 &#160;Interaction Discovery</text>
+<text text-anchor="middle" x="349.35" y="-437.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Interaction, Scenario</text>
+</g>
+<!-- R&#45;&gt;B2 -->
+<g id="edge2" class="edge">
+<title>R&#45;&gt;B2</title>
+<path fill="none" stroke="#64748b" d="M181.53,-514.29C214.21,-501.19 257.89,-483.68 292.49,-469.8"/>
+<polygon fill="#64748b" stroke="#64748b" points="293.54,-472.1 299.28,-467.08 291.66,-467.42 293.54,-472.1"/>
+<text text-anchor="middle" x="269.85" y="-487.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Capability</text>
+</g>
+<!-- B5 -->
+<g id="node7" class="node">
+<title>B5</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M234.85,-203C234.85,-203 103.85,-203 103.85,-203 97.85,-203 91.85,-197 91.85,-191 91.85,-191 91.85,-173 91.85,-173 91.85,-167 97.85,-161 103.85,-161 103.85,-161 234.85,-161 234.85,-161 240.85,-161 246.85,-167 246.85,-173 246.85,-173 246.85,-191 246.85,-191 246.85,-197 240.85,-203 234.85,-203"/>
+<text text-anchor="middle" x="169.35" y="-185.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">B5 &#160;Acceptance Definition</text>
+<text text-anchor="middle" x="169.35" y="-173.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Acceptance Criterion</text>
+</g>
+<!-- R&#45;&gt;B5 -->
+<g id="edge12" class="edge">
+<title>R&#45;&gt;B5</title>
+<path fill="none" stroke="#64748b" d="M138.38,-512.78C143.41,-487.29 151.35,-447 151.35,-447 151.35,-447 151.35,-447 151.35,-269 151.35,-269 158.32,-235.71 163.58,-210.55"/>
+<polygon fill="#64748b" stroke="#64748b" points="166.08,-210.94 165.08,-203.38 161.14,-209.91 166.08,-210.94"/>
+<text text-anchor="middle" x="195.35" y="-355.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Quality Requirement</text>
+</g>
+<!-- U -->
+<g id="node2" class="node">
+<title>U</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="625.35" cy="-534.21" rx="171.24" ry="21.43"/>
+<text text-anchor="middle" x="625.35" y="-531.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">U &#160;Domain Knowledge / Interaction Context</text>
+</g>
+<!-- U&#45;&gt;B1 -->
+<g id="edge3" class="edge">
+<title>U&#45;&gt;B1</title>
+<path fill="none" stroke="#64748b" d="M624.17,-512.78C623.51,-501.4 622.67,-487.07 621.96,-474.69"/>
+<polygon fill="#64748b" stroke="#64748b" points="624.46,-474.33 621.53,-467.28 619.43,-474.62 624.46,-474.33"/>
+<text text-anchor="middle" x="640.85" y="-487.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">業務知識</text>
+</g>
+<!-- U&#45;&gt;B2 -->
+<g id="edge4" class="edge">
+<title>U&#45;&gt;B2</title>
+<path fill="none" stroke="#64748b" d="M575.23,-513.88C540.45,-500.47 500.35,-485 500.35,-485 500.35,-485 468.97,-477.1 434.82,-468.51"/>
+<polygon fill="#64748b" stroke="#64748b" points="435.1,-465.98 427.5,-466.67 433.87,-470.87 435.1,-465.98"/>
+<text text-anchor="middle" x="542.85" y="-487.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">利用環境</text>
+</g>
+<!-- B3 -->
+<g id="node5" class="node">
+<title>B3</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M560.85,-379C560.85,-379 417.85,-379 417.85,-379 411.85,-379 405.85,-373 405.85,-367 405.85,-367 405.85,-349 405.85,-349 405.85,-343 411.85,-337 417.85,-337 417.85,-337 560.85,-337 560.85,-337 566.85,-337 572.85,-343 572.85,-349 572.85,-349 572.85,-367 572.85,-367 572.85,-373 566.85,-379 560.85,-379"/>
+<text text-anchor="middle" x="489.35" y="-361.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">B3 &#160;Lifecycle Resolution</text>
+<text text-anchor="middle" x="489.35" y="-349.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: State, Transition, Event</text>
+</g>
+<!-- B1&#45;&gt;B3 -->
+<g id="edge6" class="edge">
+<title>B1&#45;&gt;B3</title>
+<path fill="none" stroke="#64748b" d="M578.01,-424.89C558.82,-415.77 540.35,-407 540.35,-407 540.35,-407 528.34,-395.69 515.97,-384.05"/>
+<polygon fill="#64748b" stroke="#64748b" points="517.65,-382.18 510.68,-379.08 514.2,-385.85 517.65,-382.18"/>
+<text text-anchor="middle" x="569.85" y="-399.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Concept, Rule</text>
+</g>
+<!-- B4 -->
+<g id="node6" class="node">
+<title>B4</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M446.85,-291C446.85,-291 327.85,-291 327.85,-291 321.85,-291 315.85,-285 315.85,-279 315.85,-279 315.85,-261 315.85,-261 315.85,-255 321.85,-249 327.85,-249 327.85,-249 446.85,-249 446.85,-249 452.85,-249 458.85,-255 458.85,-261 458.85,-261 458.85,-279 458.85,-279 458.85,-285 452.85,-291 446.85,-291"/>
+<text text-anchor="middle" x="387.35" y="-273.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">B4 &#160;Behavior Derivation</text>
+<text text-anchor="middle" x="387.35" y="-261.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Behavior Example</text>
+</g>
+<!-- B1&#45;&gt;B4 -->
+<g id="edge8" class="edge">
+<title>B1&#45;&gt;B4</title>
+<path fill="none" stroke="#64748b" d="M613.48,-424.94C602.78,-393.71 583.35,-337 583.35,-337 583.35,-337 510.65,-312.52 453.8,-293.38"/>
+<polygon fill="#64748b" stroke="#64748b" points="454.58,-290.98 446.96,-291.07 452.97,-295.76 454.58,-290.98"/>
+<text text-anchor="middle" x="606.85" y="-355.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Rule</text>
+</g>
+<!-- O -->
+<g id="node10" class="node">
+<title>O</title>
+<path fill="#ecfdf5" stroke="#059669" d="M509.85,-124C509.85,-124 370.85,-124 370.85,-124 364.85,-124 358.85,-118 358.85,-112 358.85,-112 358.85,-100 358.85,-100 358.85,-94 364.85,-88 370.85,-88 370.85,-88 509.85,-88 509.85,-88 515.85,-88 521.85,-94 521.85,-100 521.85,-100 521.85,-112 521.85,-112 521.85,-118 515.85,-124 509.85,-124"/>
+<text text-anchor="middle" x="440.35" y="-103.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">O &#160;Application Specification</text>
+</g>
+<!-- B1&#45;&gt;O -->
+<g id="edge13" class="edge">
+<title>B1&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M631.96,-424.62C646.45,-399.19 669.35,-359 669.35,-359 669.35,-359 669.35,-359 669.35,-181 669.35,-181 567.89,-148.21 500.04,-126.29"/>
+<polygon fill="#64748b" stroke="#64748b" points="500.8,-123.89 493.18,-124.07 499.25,-128.68 500.8,-123.89"/>
+</g>
+<!-- B2&#45;&gt;B3 -->
+<g id="edge7" class="edge">
+<title>B2&#45;&gt;B3</title>
+<path fill="none" stroke="#64748b" d="M382.17,-424.84C402.62,-412.28 429.04,-396.05 450.52,-382.85"/>
+<polygon fill="#64748b" stroke="#64748b" points="451.92,-384.95 456.73,-379.04 449.28,-380.66 451.92,-384.95"/>
+<text text-anchor="middle" x="442.85" y="-399.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Scenario</text>
+</g>
+<!-- B2&#45;&gt;B4 -->
+<g id="edge9" class="edge">
+<title>B2&#45;&gt;B4</title>
+<path fill="none" stroke="#64748b" d="M349.04,-424.84C348.75,-405.43 348.35,-379 348.35,-379 348.35,-379 348.35,-337 348.35,-337 348.35,-337 360.74,-316.04 371.55,-297.74"/>
+<polygon fill="#64748b" stroke="#64748b" points="373.94,-298.64 375.44,-291.16 369.6,-296.08 373.94,-298.64"/>
+<text text-anchor="middle" x="371.35" y="-355.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Interaction</text>
+</g>
+<!-- B2&#45;&gt;O -->
+<g id="edge14" class="edge">
+<title>B2&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M333.24,-424.62C313.13,-399.19 281.35,-359 281.35,-359 281.35,-359 281.35,-359 281.35,-181 281.35,-181 349.62,-149.23 396.69,-127.32"/>
+<polygon fill="#64748b" stroke="#64748b" points="398.01,-129.49 403.47,-124.16 395.88,-124.92 398.01,-129.49"/>
+</g>
+<!-- B3&#45;&gt;B4 -->
+<g id="edge10" class="edge">
+<title>B3&#45;&gt;B4</title>
+<path fill="none" stroke="#64748b" d="M465.44,-336.84C450.86,-324.54 432.12,-308.75 416.65,-295.7"/>
+<polygon fill="#64748b" stroke="#64748b" points="418.24,-293.75 411.11,-291.04 415,-297.6 418.24,-293.75"/>
+<text text-anchor="middle" x="453.35" y="-311.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">State</text>
+</g>
+<!-- B3&#45;&gt;O -->
+<g id="edge15" class="edge">
+<title>B3&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M485.64,-336.94C479.85,-305.71 469.35,-249 469.35,-249 469.35,-249 453.59,-171.8 445.3,-131.25"/>
+<polygon fill="#64748b" stroke="#64748b" points="447.76,-130.68 443.85,-124.13 442.82,-131.69 447.76,-130.68"/>
+</g>
+<!-- B4&#45;&gt;B5 -->
+<g id="edge11" class="edge">
+<title>B4&#45;&gt;B5</title>
+<path fill="none" stroke="#64748b" d="M336.51,-248.95C303.86,-236.06 261.36,-219.3 227.38,-205.89"/>
+<polygon fill="#64748b" stroke="#64748b" points="227.89,-203.38 220.27,-203.09 226.04,-208.07 227.89,-203.38"/>
+<text text-anchor="middle" x="304.35" y="-223.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Behavior</text>
+</g>
+<!-- B4&#45;&gt;O -->
+<g id="edge16" class="edge">
+<title>B4&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M393.96,-248.81C403.67,-219.13 421.78,-163.77 432.27,-131.71"/>
+<polygon fill="#64748b" stroke="#64748b" points="434.79,-132.09 434.64,-124.47 430,-130.53 434.79,-132.09"/>
+</g>
+<!-- B5&#45;&gt;O -->
+<g id="edge17" class="edge">
+<title>B5&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M218.24,-160.93C241.52,-151.37 264.35,-142 264.35,-142 264.35,-142 307.78,-133.36 351.49,-124.67"/>
+<polygon fill="#64748b" stroke="#64748b" points="352.22,-127.1 358.79,-123.22 351.24,-122.15 352.22,-127.1"/>
+</g>
+<!-- B6 -->
+<g id="node8" class="node">
+<title>B6</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M665.85,-42C665.85,-42 542.85,-42 542.85,-42 536.85,-42 530.85,-36 530.85,-30 530.85,-30 530.85,-12 530.85,-12 530.85,-6 536.85,0 542.85,0 542.85,0 665.85,0 665.85,0 671.85,0 677.85,-6 677.85,-12 677.85,-12 677.85,-30 677.85,-30 677.85,-36 671.85,-42 665.85,-42"/>
+<text text-anchor="middle" x="604.35" y="-24.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">B6 &#160;Consistency Analysis</text>
+<text text-anchor="middle" x="604.35" y="-12.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: 矛盾・欠落・EIR</text>
+</g>
+<!-- B6&#45;&gt;B1 -->
+<g id="edge19" class="edge">
+<title>B6&#45;&gt;B1</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M631.22,-42.09C664.07,-66.66 715.35,-105 715.35,-105 715.35,-359 715.35,-359 715.35,-359 715.35,-359 676.33,-394.32 648.31,-419.69"/>
+<polygon fill="#b45309" stroke="#b45309" points="646.51,-417.92 642.86,-424.62 649.89,-421.66 646.51,-417.92"/>
+<text text-anchor="middle" x="733.85" y="-223.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#92400e">内部反復</text>
+</g>
+<!-- A -->
+<g id="node9" class="node">
+<title>A</title>
+<polygon fill="#fff7ed" stroke="#d97706" points="426.35,-552.21 290.35,-552.21 290.35,-516.21 432.35,-516.21 432.35,-546.21 426.35,-552.21"/>
+<polyline fill="none" stroke="#d97706" points="426.35,-552.21 426.35,-546.21 "/>
+<polyline fill="none" stroke="#d97706" points="432.35,-546.21 426.35,-546.21 "/>
+<text text-anchor="middle" x="361.35" y="-531.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">A &#160;Actor の生成元未定義</text>
+</g>
+<!-- A&#45;&gt;B2 -->
+<g id="edge5" class="edge">
+<title>A&#45;&gt;B2</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M358.98,-516.18C357.32,-504.26 355.07,-488.07 353.16,-474.35"/>
+<polygon fill="#b45309" stroke="#b45309" points="355.63,-473.81 352.14,-467.02 350.63,-474.5 355.63,-473.81"/>
+<text text-anchor="middle" x="367.35" y="-487.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#92400e">Actor</text>
+</g>
+<!-- O&#45;&gt;B6 -->
+<g id="edge18" class="edge">
+<title>O&#45;&gt;B6</title>
+<path fill="none" stroke="#64748b" d="M474.33,-87.8C498.55,-75.55 531.39,-58.92 558.01,-45.45"/>
+<polygon fill="#64748b" stroke="#64748b" points="559.35,-47.6 564.64,-42.1 557.08,-43.1 559.35,-47.6"/>
+<text text-anchor="middle" x="541.35" y="-62.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">全要素</text>
+</g>
+</g>
+</svg>
+</div></section><section id="s3"><h2>3. Structural Engineering</h2><p>v0.3 の責務先行の流れを維持。Knowledge 起点への変更はレビュー提案であり、この図には反映していない。</p><div class="graph"><svg width="910pt" height="590pt"
+ viewBox="0.00 0.00 910.42 590.41" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 573.13)">
+<title>G</title>
+<!-- S -->
+<g id="node1" class="node">
+<title>S</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="148" cy="-534.64" rx="124.4" ry="21.43"/>
+<text text-anchor="middle" x="148" y="-531.84" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">S &#160;C2 Application Specification</text>
+</g>
+<!-- S1 -->
+<g id="node4" class="node">
+<title>S1</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M156,-467.21C156,-467.21 12,-467.21 12,-467.21 6,-467.21 0,-461.21 0,-455.21 0,-455.21 0,-437.21 0,-437.21 0,-431.21 6,-425.21 12,-425.21 12,-425.21 156,-425.21 156,-425.21 162,-425.21 168,-431.21 168,-437.21 168,-437.21 168,-455.21 168,-455.21 168,-461.21 162,-467.21 156,-467.21"/>
+<text text-anchor="middle" x="84" y="-449.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">S1 &#160;Responsibility Derivation</text>
+<text text-anchor="middle" x="84" y="-437.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Responsibility</text>
+</g>
+<!-- S&#45;&gt;S1 -->
+<g id="edge1" class="edge">
+<title>S&#45;&gt;S1</title>
+<path fill="none" stroke="#64748b" d="M119.02,-513.86C105.35,-504.54 92,-495.43 92,-495.43 92,-495.43 90.34,-485.44 88.54,-474.56"/>
+<polygon fill="#64748b" stroke="#64748b" points="91.01,-474.07 87.35,-467.38 86.04,-474.9 91.01,-474.07"/>
+<text text-anchor="middle" x="143.5" y="-488.23" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Behavior, Rule, Invariant</text>
+</g>
+<!-- S2 -->
+<g id="node5" class="node">
+<title>S2</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M318,-379C318,-379 176,-379 176,-379 170,-379 164,-373 164,-367 164,-367 164,-349 164,-349 164,-343 170,-337 176,-337 176,-337 318,-337 318,-337 324,-337 330,-343 330,-349 330,-349 330,-367 330,-367 330,-373 324,-379 318,-379"/>
+<text text-anchor="middle" x="247" y="-361.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">S2 &#160;Knowledge Analysis</text>
+<text text-anchor="middle" x="247" y="-349.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Knowledge Ownership</text>
+</g>
+<!-- S&#45;&gt;S2 -->
+<g id="edge2" class="edge">
+<title>S&#45;&gt;S2</title>
+<path fill="none" stroke="#64748b" d="M173.12,-513.64C184.74,-504.39 196,-495.43 196,-495.43 196,-495.43 221.96,-425.99 236.83,-386.19"/>
+<polygon fill="#64748b" stroke="#64748b" points="239.31,-386.76 239.47,-379.13 234.59,-384.99 239.31,-386.76"/>
+<text text-anchor="middle" x="237.5" y="-444.01" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Domain</text>
+</g>
+<!-- R -->
+<g id="node2" class="node">
+<title>R</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="721" cy="-446.21" rx="154.71" ry="21.43"/>
+<text text-anchor="middle" x="721" y="-443.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">R &#160;C1 Quality Requirement / Constraint</text>
+</g>
+<!-- S3 -->
+<g id="node6" class="node">
+<title>S3</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M663.5,-379C663.5,-379 492.5,-379 492.5,-379 486.5,-379 480.5,-373 480.5,-367 480.5,-367 480.5,-349 480.5,-349 480.5,-343 486.5,-337 492.5,-337 492.5,-337 663.5,-337 663.5,-337 669.5,-337 675.5,-343 675.5,-349 675.5,-349 675.5,-367 675.5,-367 675.5,-373 669.5,-379 663.5,-379"/>
+<text text-anchor="middle" x="578" y="-361.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">S3 &#160;Driver Resolution</text>
+<text text-anchor="middle" x="578" y="-349.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Design Driver, Change Driver</text>
+</g>
+<!-- R&#45;&gt;S3 -->
+<g id="edge5" class="edge">
+<title>R&#45;&gt;S3</title>
+<path fill="none" stroke="#64748b" d="M688.19,-425.43C667.33,-412.86 640.18,-396.48 618.04,-383.14"/>
+<polygon fill="#64748b" stroke="#64748b" points="619.11,-380.84 611.65,-379.29 616.51,-385.16 619.11,-380.84"/>
+<text text-anchor="middle" x="676" y="-399.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">品質・制約</text>
+</g>
+<!-- X -->
+<g id="node3" class="node">
+<title>X</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="406" cy="-446.21" rx="138.69" ry="21.43"/>
+<text text-anchor="middle" x="406" y="-443.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">X &#160;Design Context / Change Drivers</text>
+</g>
+<!-- X&#45;&gt;S2 -->
+<g id="edge4" class="edge">
+<title>X&#45;&gt;S2</title>
+<path fill="none" stroke="#64748b" d="M369.92,-425.65C346.37,-412.88 315.49,-396.14 290.57,-382.62"/>
+<polygon fill="#64748b" stroke="#64748b" points="291.57,-380.3 284.04,-379.08 289.17,-384.73 291.57,-380.3"/>
+<text text-anchor="middle" x="349.5" y="-399.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">技術知識</text>
+</g>
+<!-- X&#45;&gt;S3 -->
+<g id="edge6" class="edge">
+<title>X&#45;&gt;S3</title>
+<path fill="none" stroke="#64748b" d="M445.03,-425.65C470.61,-412.83 504.2,-395.99 531.21,-382.45"/>
+<polygon fill="#64748b" stroke="#64748b" points="532.62,-384.56 537.93,-379.08 530.37,-380.06 532.62,-384.56"/>
+<text text-anchor="middle" x="515.5" y="-399.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">変更要求</text>
+</g>
+<!-- S1&#45;&gt;S2 -->
+<g id="edge3" class="edge">
+<title>S1&#45;&gt;S2</title>
+<path fill="none" stroke="#64748b" d="M106.17,-425.05C120.69,-411.83 137,-397 137,-397 137,-397 158.21,-389.67 182,-381.46"/>
+<polygon fill="#64748b" stroke="#64748b" points="183.12,-383.73 189.1,-379 181.47,-378.97 183.12,-383.73"/>
+<text text-anchor="middle" x="166" y="-399.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Responsibility</text>
+</g>
+<!-- S4 -->
+<g id="node7" class="node">
+<title>S4</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M315.5,-291C315.5,-291 178.5,-291 178.5,-291 172.5,-291 166.5,-285 166.5,-279 166.5,-279 166.5,-261 166.5,-261 166.5,-255 172.5,-249 178.5,-249 178.5,-249 315.5,-249 315.5,-249 321.5,-249 327.5,-255 327.5,-261 327.5,-261 327.5,-279 327.5,-279 327.5,-285 321.5,-291 315.5,-291"/>
+<text text-anchor="middle" x="247" y="-273.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">S4 &#160;Boundary Optimization</text>
+<text text-anchor="middle" x="247" y="-261.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Structural Unit</text>
+</g>
+<!-- S1&#45;&gt;S4 -->
+<g id="edge7" class="edge">
+<title>S1&#45;&gt;S4</title>
+<path fill="none" stroke="#64748b" d="M86.04,-425.11C89.22,-393.82 95,-337 95,-337 95,-337 150.07,-313.09 193.91,-294.05"/>
+<polygon fill="#64748b" stroke="#64748b" points="194.97,-296.34 200.57,-291.16 192.96,-291.72 194.97,-296.34"/>
+<text text-anchor="middle" x="124" y="-355.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Responsibility</text>
+</g>
+<!-- O -->
+<g id="node11" class="node">
+<title>O</title>
+<path fill="#ecfdf5" stroke="#059669" d="M289,-36C289,-36 125,-36 125,-36 119,-36 113,-30 113,-24 113,-24 113,-12 113,-12 113,-6 119,0 125,0 125,0 289,0 289,0 295,0 301,-6 301,-12 301,-12 301,-24 301,-24 301,-30 295,-36 289,-36"/>
+<text text-anchor="middle" x="207" y="-15.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">O &#160;Software Design Specification</text>
+</g>
+<!-- S1&#45;&gt;O -->
+<g id="edge15" class="edge">
+<title>S1&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M70.73,-424.78C54.17,-399.29 28,-359 28,-359 28,-359 28,-359 28,-93 28,-93 105.81,-60.83 158.83,-38.92"/>
+<polygon fill="#64748b" stroke="#64748b" points="159.79,-41.24 165.48,-36.16 157.87,-36.59 159.79,-41.24"/>
+</g>
+<!-- S2&#45;&gt;S4 -->
+<g id="edge8" class="edge">
+<title>S2&#45;&gt;S4</title>
+<path fill="none" stroke="#64748b" d="M247,-336.62C247,-325.27 247,-310.97 247,-298.63"/>
+<polygon fill="#64748b" stroke="#64748b" points="249.52,-298.43 247,-291.23 244.48,-298.43 249.52,-298.43"/>
+<text text-anchor="middle" x="271" y="-311.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Knowledge</text>
+</g>
+<!-- S2&#45;&gt;O -->
+<g id="edge16" class="edge">
+<title>S2&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M215.58,-336.84C175.98,-311.42 113,-271 113,-271 113,-271 113,-271 113,-93 113,-93 151.72,-62.51 179.46,-40.68"/>
+<polygon fill="#64748b" stroke="#64748b" points="181.1,-42.6 185.2,-36.16 177.98,-38.64 181.1,-42.6"/>
+</g>
+<!-- S3&#45;&gt;S4 -->
+<g id="edge9" class="edge">
+<title>S3&#45;&gt;S4</title>
+<path fill="none" stroke="#64748b" d="M500.81,-336.95C450,-323.74 383.48,-306.46 331.29,-292.9"/>
+<polygon fill="#64748b" stroke="#64748b" points="331.63,-290.38 324.02,-291.01 330.36,-295.26 331.63,-290.38"/>
+<text text-anchor="middle" x="435" y="-311.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Driver</text>
+</g>
+<!-- S6 -->
+<g id="node9" class="node">
+<title>S6</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M438.5,-115C438.5,-115 205.5,-115 205.5,-115 199.5,-115 193.5,-109 193.5,-103 193.5,-103 193.5,-85 193.5,-85 193.5,-79 199.5,-73 205.5,-73 205.5,-73 438.5,-73 438.5,-73 444.5,-73 450.5,-79 450.5,-85 450.5,-85 450.5,-103 450.5,-103 450.5,-109 444.5,-115 438.5,-115"/>
+<text text-anchor="middle" x="322" y="-97.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">S6 &#160;Architecture Evaluation</text>
+<text text-anchor="middle" x="322" y="-85.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Dependency Constraint, Design Decision</text>
+</g>
+<!-- S3&#45;&gt;S6 -->
+<g id="edge14" class="edge">
+<title>S3&#45;&gt;S6</title>
+<path fill="none" stroke="#64748b" d="M573.91,-336.94C567.55,-305.71 556,-249 556,-249 556,-249 520,-161 520,-161 520,-161 446.56,-136.52 389.13,-117.38"/>
+<polygon fill="#64748b" stroke="#64748b" points="389.84,-114.96 382.21,-115.07 388.25,-119.74 389.84,-114.96"/>
+<text text-anchor="middle" x="561" y="-223.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Driver</text>
+</g>
+<!-- S3&#45;&gt;O -->
+<g id="edge17" class="edge">
+<title>S3&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M588.9,-336.62C602.5,-311.19 624,-271 624,-271 624,-271 624,-271 624,-93 624,-93 431.83,-58.9 308.4,-36.99"/>
+<polygon fill="#64748b" stroke="#64748b" points="308.63,-34.48 301.1,-35.7 307.75,-39.44 308.63,-34.48"/>
+</g>
+<!-- S5 -->
+<g id="node8" class="node">
+<title>S5</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M497,-203C497,-203 393,-203 393,-203 387,-203 381,-197 381,-191 381,-191 381,-173 381,-173 381,-167 387,-161 393,-161 393,-161 497,-161 497,-161 503,-161 509,-167 509,-173 509,-173 509,-191 509,-191 509,-197 503,-203 497,-203"/>
+<text text-anchor="middle" x="445" y="-185.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">S5 &#160;Contract Design</text>
+<text text-anchor="middle" x="445" y="-173.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Public Contract</text>
+</g>
+<!-- S4&#45;&gt;S5 -->
+<g id="edge10" class="edge">
+<title>S4&#45;&gt;S5</title>
+<path fill="none" stroke="#64748b" d="M263.31,-248.92C274,-235.77 286,-221 286,-221 286,-221 364,-203 364,-203 364,-203 367.75,-202.07 373.63,-200.62"/>
+<polygon fill="#64748b" stroke="#64748b" points="374.4,-203.03 380.78,-198.86 373.19,-198.14 374.4,-203.03"/>
+<text text-anchor="middle" x="317.5" y="-223.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Structural Unit</text>
+</g>
+<!-- S4&#45;&gt;S6 -->
+<g id="edge12" class="edge">
+<title>S4&#45;&gt;S6</title>
+<path fill="none" stroke="#64748b" d="M238.44,-248.67C234.63,-239.63 231,-231 231,-231 231,-231 231,-221 231,-221 231,-221 232,-161 232,-161 232,-161 262.89,-138.35 288.48,-119.58"/>
+<polygon fill="#64748b" stroke="#64748b" points="290.19,-121.45 294.51,-115.16 287.21,-117.39 290.19,-121.45"/>
+<text text-anchor="middle" x="263.5" y="-179.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Structural Unit</text>
+</g>
+<!-- S4&#45;&gt;O -->
+<g id="edge18" class="edge">
+<title>S4&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M235.76,-248.67C230.77,-239.63 226,-231 226,-231 226,-231 182,-115 182,-115 182,-115 182,-73 182,-73 182,-73 189.21,-57.42 195.89,-43"/>
+<polygon fill="#64748b" stroke="#64748b" points="198.35,-43.68 199.09,-36.09 193.78,-41.56 198.35,-43.68"/>
+</g>
+<!-- S5&#45;&gt;S4 -->
+<g id="edge22" class="edge">
+<title>S5&#45;&gt;S4</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M405.26,-203.08C379.23,-216.23 350,-231 350,-231 350,-231 330.31,-238.26 308.15,-246.44"/>
+<polygon fill="#b45309" stroke="#b45309" points="307.1,-244.14 301.21,-249 308.84,-248.87 307.1,-244.14"/>
+<text text-anchor="middle" x="413.5" y="-223.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#92400e">境界・契約の相互調整</text>
+</g>
+<!-- S5&#45;&gt;S6 -->
+<g id="edge13" class="edge">
+<title>S5&#45;&gt;S6</title>
+<path fill="none" stroke="#64748b" d="M416.16,-160.84C398.43,-148.44 375.59,-132.47 356.84,-119.36"/>
+<polygon fill="#64748b" stroke="#64748b" points="358,-117.1 350.66,-115.04 355.11,-121.23 358,-117.1"/>
+<text text-anchor="middle" x="405.5" y="-135.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Contract</text>
+</g>
+<!-- S5&#45;&gt;O -->
+<g id="edge19" class="edge">
+<title>S5&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M450.19,-160.84C455.19,-141.43 462,-115 462,-115 462,-115 462,-73 462,-73 462,-73 368.23,-53.14 294.41,-37.51"/>
+<polygon fill="#64748b" stroke="#64748b" points="294.9,-35.04 287.33,-36.01 293.86,-39.97 294.9,-35.04"/>
+</g>
+<!-- S6&#45;&gt;S4 -->
+<g id="edge21" class="edge">
+<title>S6&#45;&gt;S4</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M317.17,-115.06C309.65,-146.29 296,-203 296,-203 296,-203 273,-221 273,-221 273,-221 267.41,-231.32 261.41,-242.39"/>
+<polygon fill="#b45309" stroke="#b45309" points="259.09,-241.39 257.88,-248.92 263.52,-243.79 259.09,-241.39"/>
+<text text-anchor="middle" x="323.5" y="-179.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#92400e">設計反復</text>
+</g>
+<!-- S6&#45;&gt;O -->
+<g id="edge20" class="edge">
+<title>S6&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M290.88,-72.97C275.02,-62.77 255.75,-50.37 239.68,-40.03"/>
+<polygon fill="#64748b" stroke="#64748b" points="240.88,-37.81 233.47,-36.03 238.16,-42.05 240.88,-37.81"/>
+</g>
+<!-- G -->
+<g id="node10" class="node">
+<title>G</title>
+<polygon fill="#fff7ed" stroke="#d97706" points="538.5,-288 359.5,-288 359.5,-252 544.5,-252 544.5,-282 538.5,-288"/>
+<polyline fill="none" stroke="#d97706" points="538.5,-288 538.5,-282 "/>
+<polyline fill="none" stroke="#d97706" points="544.5,-282 538.5,-282 "/>
+<text text-anchor="middle" x="452" y="-267.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">G &#160;Collaboration の生成元未定義</text>
+</g>
+<!-- G&#45;&gt;S5 -->
+<g id="edge11" class="edge">
+<title>G&#45;&gt;S5</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M459.25,-251.78C463.48,-241.72 468,-231 468,-231 468,-231 468,-221 468,-221 468,-221 464.94,-215.94 461.05,-209.51"/>
+<polygon fill="#b45309" stroke="#b45309" points="463.19,-208.19 457.31,-203.33 458.88,-210.8 463.19,-208.19"/>
+<text text-anchor="middle" x="496.5" y="-223.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#92400e">Collaboration</text>
+</g>
+</g>
+</svg>
+</div></section><section id="s4"><h2>4. Implementation Engineering</h2><p>Work Unit と Verification Obligation は現行の名称を使用。ビルド成果物の生成元は未定義。最終版と証跡の対応は未定義。</p><div class="graph"><svg width="633pt" height="599pt"
+ viewBox="0.00 0.00 632.73 599.41" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 582.13)">
+<title>G</title>
+<!-- S -->
+<g id="node1" class="node">
+<title>S</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="432" cy="-543.64" rx="166.34" ry="21.43"/>
+<text text-anchor="middle" x="432" y="-540.84" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">S &#160;C2 Application Specification / C3 Design</text>
+</g>
+<!-- P1 -->
+<g id="node3" class="node">
+<title>P1</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M502.5,-476.21C502.5,-476.21 361.5,-476.21 361.5,-476.21 355.5,-476.21 349.5,-470.21 349.5,-464.21 349.5,-464.21 349.5,-446.21 349.5,-446.21 349.5,-440.21 355.5,-434.21 361.5,-434.21 361.5,-434.21 502.5,-434.21 502.5,-434.21 508.5,-434.21 514.5,-440.21 514.5,-446.21 514.5,-446.21 514.5,-464.21 514.5,-464.21 514.5,-470.21 508.5,-476.21 502.5,-476.21"/>
+<text text-anchor="middle" x="432" y="-458.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">P1 &#160;Obligation Derivation</text>
+<text text-anchor="middle" x="432" y="-446.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Verification Obligation</text>
+</g>
+<!-- S&#45;&gt;P1 -->
+<g id="edge1" class="edge">
+<title>S&#45;&gt;P1</title>
+<path fill="none" stroke="#64748b" d="M432,-522.16C432,-510.67 432,-496.18 432,-483.71"/>
+<polygon fill="#64748b" stroke="#64748b" points="434.52,-483.45 432,-476.25 429.48,-483.45 434.52,-483.45"/>
+<text text-anchor="middle" x="476" y="-497.23" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Specification, Design</text>
+</g>
+<!-- P2 -->
+<g id="node4" class="node">
+<title>P2</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M477,-388C477,-388 387,-388 387,-388 381,-388 375,-382 375,-376 375,-376 375,-358 375,-358 375,-352 381,-346 387,-346 387,-346 477,-346 477,-346 483,-346 489,-352 489,-358 489,-358 489,-376 489,-376 489,-382 483,-388 477,-388"/>
+<text text-anchor="middle" x="432" y="-370.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">P2 &#160;Work Planning</text>
+<text text-anchor="middle" x="432" y="-358.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Work Unit</text>
+</g>
+<!-- S&#45;&gt;P2 -->
+<g id="edge3" class="edge">
+<title>S&#45;&gt;P2</title>
+<path fill="none" stroke="#64748b" d="M479.32,-523.2C502.29,-513.76 525,-504.43 525,-504.43 525,-504.43 525,-434 525,-434 525,-434 492.81,-411.16 466.31,-392.35"/>
+<polygon fill="#64748b" stroke="#64748b" points="467.74,-390.27 460.41,-388.16 464.82,-394.38 467.74,-390.27"/>
+<text text-anchor="middle" x="556.5" y="-453.01" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Structural Unit</text>
+</g>
+<!-- P6 -->
+<g id="node8" class="node">
+<title>P6</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M249,-124C249,-124 123,-124 123,-124 117,-124 111,-118 111,-112 111,-112 111,-94 111,-94 111,-88 117,-82 123,-82 123,-82 249,-82 249,-82 255,-82 261,-88 261,-94 261,-94 261,-112 261,-112 261,-118 255,-124 249,-124"/>
+<text text-anchor="middle" x="186" y="-106.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">P6 &#160;Internal Optimization</text>
+<text text-anchor="middle" x="186" y="-94.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: 改善された実装</text>
+</g>
+<!-- S&#45;&gt;P6 -->
+<g id="edge12" class="edge">
+<title>S&#45;&gt;P6</title>
+<path fill="none" stroke="#64748b" d="M329.35,-526.91C201.59,-507.32 0,-476.43 0,-476.43 0,-476.43 0,-434 0,-434 0,-434 103,-142 103,-142 103,-142 117.93,-135.16 135.13,-127.29"/>
+<polygon fill="#64748b" stroke="#64748b" points="136.57,-129.4 142.07,-124.11 134.47,-124.82 136.57,-129.4"/>
+<text text-anchor="middle" x="59.5" y="-320.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">設計制約</text>
+</g>
+<!-- X -->
+<g id="node2" class="node">
+<title>X</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="169" cy="-455.21" rx="158.28" ry="21.43"/>
+<text text-anchor="middle" x="169" y="-452.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">X &#160;Implementation Context / 既存コード</text>
+</g>
+<!-- P3 -->
+<g id="node5" class="node">
+<title>P3</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M242.5,-388C242.5,-388 131.5,-388 131.5,-388 125.5,-388 119.5,-382 119.5,-376 119.5,-376 119.5,-358 119.5,-358 119.5,-352 125.5,-346 131.5,-346 131.5,-346 242.5,-346 242.5,-346 248.5,-346 254.5,-352 254.5,-358 254.5,-358 254.5,-376 254.5,-376 254.5,-382 248.5,-388 242.5,-388"/>
+<text text-anchor="middle" x="187" y="-370.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">P3 &#160;Verification Design</text>
+<text text-anchor="middle" x="187" y="-358.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Tests / Checks</text>
+</g>
+<!-- X&#45;&gt;P3 -->
+<g id="edge5" class="edge">
+<title>X&#45;&gt;P3</title>
+<path fill="none" stroke="#64748b" d="M173.27,-433.78C175.66,-422.29 178.69,-407.8 181.29,-395.35"/>
+<polygon fill="#64748b" stroke="#64748b" points="183.76,-395.85 182.76,-388.28 178.83,-394.82 183.76,-395.85"/>
+<text text-anchor="middle" x="202" y="-408.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">既存コード</text>
+</g>
+<!-- P1&#45;&gt;P2 -->
+<g id="edge2" class="edge">
+<title>P1&#45;&gt;P2</title>
+<path fill="none" stroke="#64748b" d="M432,-433.78C432,-422.4 432,-408.07 432,-395.69"/>
+<polygon fill="#64748b" stroke="#64748b" points="434.52,-395.48 432,-388.28 429.48,-395.48 434.52,-395.48"/>
+<text text-anchor="middle" x="454" y="-408.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Obligation</text>
+</g>
+<!-- P1&#45;&gt;P3 -->
+<g id="edge4" class="edge">
+<title>P1&#45;&gt;P3</title>
+<path fill="none" stroke="#64748b" d="M374.87,-434.11C337.86,-421.09 289.6,-404.1 251.26,-390.61"/>
+<polygon fill="#64748b" stroke="#64748b" points="251.85,-388.15 244.22,-388.14 250.18,-392.9 251.85,-388.15"/>
+<text text-anchor="middle" x="339" y="-408.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Obligation</text>
+</g>
+<!-- P4 -->
+<g id="node6" class="node">
+<title>P4</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M236.5,-300C236.5,-300 137.5,-300 137.5,-300 131.5,-300 125.5,-294 125.5,-288 125.5,-288 125.5,-270 125.5,-270 125.5,-264 131.5,-258 137.5,-258 137.5,-258 236.5,-258 236.5,-258 242.5,-258 248.5,-264 248.5,-270 248.5,-270 248.5,-288 248.5,-288 248.5,-294 242.5,-300 236.5,-300"/>
+<text text-anchor="middle" x="187" y="-282.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">P4 &#160;Implementation</text>
+<text text-anchor="middle" x="187" y="-270.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Source Code</text>
+</g>
+<!-- P2&#45;&gt;P4 -->
+<g id="edge6" class="edge">
+<title>P2&#45;&gt;P4</title>
+<path fill="none" stroke="#64748b" d="M374.87,-345.95C337.86,-332.96 289.6,-316.02 251.26,-302.56"/>
+<polygon fill="#64748b" stroke="#64748b" points="251.85,-300.09 244.22,-300.09 250.18,-304.85 251.85,-300.09"/>
+<text text-anchor="middle" x="338.5" y="-320.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Work Unit</text>
+</g>
+<!-- P3&#45;&gt;P4 -->
+<g id="edge7" class="edge">
+<title>P3&#45;&gt;P4</title>
+<path fill="none" stroke="#64748b" d="M187,-345.62C187,-334.27 187,-319.97 187,-307.63"/>
+<polygon fill="#64748b" stroke="#64748b" points="189.52,-307.43 187,-300.23 184.48,-307.43 189.52,-307.43"/>
+<text text-anchor="middle" x="198" y="-320.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Tests</text>
+</g>
+<!-- P5 -->
+<g id="node7" class="node">
+<title>P5</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M341.5,-212C341.5,-212 208.5,-212 208.5,-212 202.5,-212 196.5,-206 196.5,-200 196.5,-200 196.5,-182 196.5,-182 196.5,-176 202.5,-170 208.5,-170 208.5,-170 341.5,-170 341.5,-170 347.5,-170 353.5,-176 353.5,-182 353.5,-182 353.5,-200 353.5,-200 353.5,-206 347.5,-212 341.5,-212"/>
+<text text-anchor="middle" x="275" y="-194.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">P5 &#160;Verification Execution</text>
+<text text-anchor="middle" x="275" y="-182.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Verification Evidence</text>
+</g>
+<!-- P3&#45;&gt;P5 -->
+<g id="edge8" class="edge">
+<title>P3&#45;&gt;P5</title>
+<path fill="none" stroke="#64748b" d="M208.99,-345.84C230.17,-326.43 259,-300 259,-300 259,-300 309,-240 309,-240 309,-240 309,-230 309,-230 309,-230 304.1,-224.52 298.01,-217.72"/>
+<polygon fill="#64748b" stroke="#64748b" points="299.87,-216.02 293.19,-212.33 296.12,-219.38 299.87,-216.02"/>
+<text text-anchor="middle" x="305" y="-276.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Tests</text>
+</g>
+<!-- O -->
+<g id="node9" class="node">
+<title>O</title>
+<path fill="#ecfdf5" stroke="#059669" d="M203.5,-36C203.5,-36 24.5,-36 24.5,-36 18.5,-36 12.5,-30 12.5,-24 12.5,-24 12.5,-12 12.5,-12 12.5,-6 18.5,0 24.5,0 24.5,0 203.5,0 203.5,0 209.5,0 215.5,-6 215.5,-12 215.5,-12 215.5,-24 215.5,-24 215.5,-30 209.5,-36 203.5,-36"/>
+<text text-anchor="middle" x="114" y="-15.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">O &#160;Application Candidate / Evidence</text>
+</g>
+<!-- P3&#45;&gt;O -->
+<g id="edge16" class="edge">
+<title>P3&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M164.7,-345.84C143.23,-326.43 114,-300 114,-300 114,-300 14,-152 14,-152 14,-152 14,-142 14,-142 14,-142 66.38,-77.57 95.32,-41.97"/>
+<polygon fill="#64748b" stroke="#64748b" points="97.51,-43.28 100.1,-36.1 93.6,-40.1 97.51,-43.28"/>
+<text text-anchor="middle" x="85.5" y="-188.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Tests / Checks</text>
+</g>
+<!-- P4&#45;&gt;P5 -->
+<g id="edge9" class="edge">
+<title>P4&#45;&gt;P5</title>
+<path fill="none" stroke="#64748b" d="M216.64,-257.89C230.07,-248.77 243,-240 243,-240 243,-240 250.01,-229.49 257.47,-218.3"/>
+<polygon fill="#64748b" stroke="#64748b" points="259.72,-219.47 261.61,-212.08 255.52,-216.67 259.72,-219.47"/>
+<text text-anchor="middle" x="277" y="-232.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Source Code</text>
+</g>
+<!-- P4&#45;&gt;P6 -->
+<g id="edge10" class="edge">
+<title>P4&#45;&gt;P6</title>
+<path fill="none" stroke="#64748b" d="M179.67,-257.84C172.61,-238.43 163,-212 163,-212 163,-212 163,-170 163,-170 163,-170 170.18,-149.4 176.51,-131.22"/>
+<polygon fill="#64748b" stroke="#64748b" points="178.98,-131.79 178.97,-124.16 174.23,-130.13 178.98,-131.79"/>
+<text text-anchor="middle" x="174" y="-188.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Code</text>
+</g>
+<!-- P4&#45;&gt;O -->
+<g id="edge15" class="edge">
+<title>P4&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M174.79,-257.76C153.31,-222.14 111,-152 111,-152 111,-152 100,-124 100,-124 100,-124 100,-82 100,-82 100,-82 104.62,-61.23 108.55,-43.54"/>
+<polygon fill="#64748b" stroke="#64748b" points="111.07,-43.79 110.17,-36.22 106.15,-42.7 111.07,-43.79"/>
+<text text-anchor="middle" x="138" y="-144.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Source Code</text>
+</g>
+<!-- P5&#45;&gt;P4 -->
+<g id="edge14" class="edge">
+<title>P5&#45;&gt;P4</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M226.58,-212C204.41,-221.16 183,-230 183,-230 183,-230 183,-240 183,-240 183,-240 183.47,-244.46 184.09,-250.32"/>
+<polygon fill="#b45309" stroke="#b45309" points="181.6,-250.77 184.86,-257.67 186.61,-250.24 181.6,-250.77"/>
+<text text-anchor="middle" x="210.5" y="-232.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#92400e">失敗時の反復</text>
+</g>
+<!-- P5&#45;&gt;P6 -->
+<g id="edge11" class="edge">
+<title>P5&#45;&gt;P6</title>
+<path fill="none" stroke="#64748b" d="M265.38,-169.92C259.08,-156.77 252,-142 252,-142 252,-142 240.54,-135.4 227.17,-127.71"/>
+<polygon fill="#64748b" stroke="#64748b" points="228.43,-125.52 220.93,-124.11 225.91,-129.89 228.43,-125.52"/>
+<text text-anchor="middle" x="276" y="-144.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Evidence</text>
+</g>
+<!-- P5&#45;&gt;O -->
+<g id="edge17" class="edge">
+<title>P5&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M288.38,-169.67C294.32,-160.63 300,-152 300,-152 300,-152 300,-142 300,-142 300,-142 272,-82 272,-82 272,-82 209.82,-57.21 163.47,-38.73"/>
+<polygon fill="#64748b" stroke="#64748b" points="164.38,-36.37 156.76,-36.05 162.51,-41.06 164.38,-36.37"/>
+<text text-anchor="middle" x="311" y="-100.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Evidence</text>
+</g>
+<!-- P6&#45;&gt;P5 -->
+<g id="edge13" class="edge">
+<title>P6&#45;&gt;P5</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M184.39,-124.33C183.68,-133.37 183,-142 183,-142 183,-142 183,-152 183,-152 183,-152 200.28,-159.14 219.87,-167.23"/>
+<polygon fill="#b45309" stroke="#b45309" points="218.96,-169.58 226.58,-170 220.88,-164.92 218.96,-169.58"/>
+<text text-anchor="middle" x="215" y="-144.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#92400e">改善後の再検証</text>
+</g>
+<!-- P6&#45;&gt;O -->
+<g id="edge18" class="edge">
+<title>P6&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M168.57,-81.91C158.03,-69.76 144.57,-54.24 133.65,-41.66"/>
+<polygon fill="#64748b" stroke="#64748b" points="135.46,-39.89 128.84,-36.1 131.65,-43.19 135.46,-39.89"/>
+<text text-anchor="middle" x="167" y="-56.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">改善版</text>
+</g>
+</g>
+</svg>
+</div></section><section id="s5"><h2>5. Assurance Engineering</h2><p>Report は現行クラスタの出力だが集約プロセスは未定義。点線は妥当な接続の復元であり、新規仕様として確定していない。</p><div class="graph"><svg width="1174pt" height="602pt"
+ viewBox="0.00 0.00 1173.92 601.99" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 584.71)">
+<title>G</title>
+<!-- C -->
+<g id="node1" class="node">
+<title>C</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="518.83" cy="-546.21" rx="152.97" ry="21.43"/>
+<text text-anchor="middle" x="518.83" y="-543.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">C &#160;C4 Application Candidate / Evidence</text>
+</g>
+<!-- A1 -->
+<g id="node4" class="node">
+<title>A1</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M611.33,-479C611.33,-479 426.33,-479 426.33,-479 420.33,-479 414.33,-473 414.33,-467 414.33,-467 414.33,-449 414.33,-449 414.33,-443 420.33,-437 426.33,-437 426.33,-437 611.33,-437 611.33,-437 617.33,-437 623.33,-443 623.33,-449 623.33,-449 623.33,-467 623.33,-467 623.33,-473 617.33,-479 611.33,-479"/>
+<text text-anchor="middle" x="518.83" y="-461.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">A1 &#160;System Assessment</text>
+<text text-anchor="middle" x="518.83" y="-449.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: System Conformance Evidence</text>
+</g>
+<!-- C&#45;&gt;A1 -->
+<g id="edge1" class="edge">
+<title>C&#45;&gt;A1</title>
+<path fill="none" stroke="#64748b" d="M518.83,-524.78C518.83,-513.4 518.83,-499.07 518.83,-486.69"/>
+<polygon fill="#64748b" stroke="#64748b" points="521.35,-486.48 518.83,-479.28 516.31,-486.48 521.35,-486.48"/>
+<text text-anchor="middle" x="540.33" y="-499.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Candidate</text>
+</g>
+<!-- A2 -->
+<g id="node5" class="node">
+<title>A2</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M333.33,-479C333.33,-479 216.33,-479 216.33,-479 210.33,-479 204.33,-473 204.33,-467 204.33,-467 204.33,-449 204.33,-449 204.33,-443 210.33,-437 216.33,-437 216.33,-437 333.33,-437 333.33,-437 339.33,-437 345.33,-443 345.33,-449 345.33,-449 345.33,-467 345.33,-467 345.33,-473 339.33,-479 333.33,-479"/>
+<text text-anchor="middle" x="274.83" y="-461.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">A2 &#160;Quality Assessment</text>
+<text text-anchor="middle" x="274.83" y="-449.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Quality Evidence</text>
+</g>
+<!-- C&#45;&gt;A2 -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;A2</title>
+<path fill="none" stroke="#64748b" d="M432.7,-528.67C378.92,-518.35 319.83,-507 319.83,-507 319.83,-507 309.41,-495.89 298.61,-484.37"/>
+<polygon fill="#64748b" stroke="#64748b" points="300.41,-482.61 293.65,-479.08 296.74,-486.05 300.41,-482.61"/>
+<text text-anchor="middle" x="341.33" y="-499.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Candidate</text>
+</g>
+<!-- A3 -->
+<g id="node6" class="node">
+<title>A3</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M783.83,-479C783.83,-479 657.83,-479 657.83,-479 651.83,-479 645.83,-473 645.83,-467 645.83,-467 645.83,-449 645.83,-449 645.83,-443 651.83,-437 657.83,-437 657.83,-437 783.83,-437 783.83,-437 789.83,-437 795.83,-443 795.83,-449 795.83,-449 795.83,-467 795.83,-467 795.83,-473 789.83,-479 783.83,-479"/>
+<text text-anchor="middle" x="720.83" y="-461.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">A3 &#160;Value Assessment</text>
+<text text-anchor="middle" x="720.83" y="-449.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Validation Evidence</text>
+</g>
+<!-- C&#45;&gt;A3 -->
+<g id="edge5" class="edge">
+<title>C&#45;&gt;A3</title>
+<path fill="none" stroke="#64748b" d="M564.16,-525.87C594.68,-512.84 635.05,-495.61 667.17,-481.9"/>
+<polygon fill="#64748b" stroke="#64748b" points="668.26,-484.18 673.89,-479.03 666.28,-479.54 668.26,-484.18"/>
+<text text-anchor="middle" x="647.33" y="-499.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Candidate</text>
+</g>
+<!-- A4 -->
+<g id="node7" class="node">
+<title>A4</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M949.33,-479C949.33,-479 830.33,-479 830.33,-479 824.33,-479 818.33,-473 818.33,-467 818.33,-467 818.33,-449 818.33,-449 818.33,-443 824.33,-437 830.33,-437 830.33,-437 949.33,-437 949.33,-437 955.33,-437 961.33,-443 961.33,-449 961.33,-449 961.33,-467 961.33,-467 961.33,-473 955.33,-479 949.33,-479"/>
+<text text-anchor="middle" x="889.83" y="-461.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">A4 &#160;Release Preparation</text>
+<text text-anchor="middle" x="889.83" y="-449.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Release Candidate</text>
+</g>
+<!-- C&#45;&gt;A4 -->
+<g id="edge8" class="edge">
+<title>C&#45;&gt;A4</title>
+<path fill="none" stroke="#64748b" d="M594.87,-527.73C680.2,-508.11 806.83,-479 806.83,-479 806.83,-479 808.22,-478.66 810.65,-478.08"/>
+<polygon fill="#64748b" stroke="#64748b" points="811.61,-480.44 818.02,-476.3 810.43,-475.54 811.61,-480.44"/>
+<text text-anchor="middle" x="742.33" y="-499.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Candidate</text>
+</g>
+<!-- R -->
+<g id="node9" class="node">
+<title>R</title>
+<path fill="#ecfdf5" stroke="#059669" d="M708.33,-303C708.33,-303 609.33,-303 609.33,-303 603.33,-303 597.33,-297 597.33,-291 597.33,-291 597.33,-279 597.33,-279 597.33,-273 603.33,-267 609.33,-267 609.33,-267 708.33,-267 708.33,-267 714.33,-267 720.33,-273 720.33,-279 720.33,-279 720.33,-291 720.33,-291 720.33,-297 714.33,-303 708.33,-303"/>
+<text text-anchor="middle" x="658.83" y="-282.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">R &#160;Assurance Report</text>
+</g>
+<!-- C&#45;&gt;R -->
+<g id="edge16" class="edge">
+<title>C&#45;&gt;R</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M484.63,-525.53C450.74,-506.01 403.83,-479 403.83,-479 403.83,-479 403.83,-437 403.83,-437 403.83,-437 553.57,-348.33 623.55,-306.89"/>
+<polygon fill="#b45309" stroke="#b45309" points="625.16,-308.87 630.07,-303.03 622.59,-304.53 625.16,-308.87"/>
+<text text-anchor="middle" x="477.83" y="-411.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#92400e">既存 Evidence</text>
+</g>
+<!-- S -->
+<g id="node2" class="node">
+<title>S</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="171.83" cy="-546.21" rx="171.65" ry="21.43"/>
+<text text-anchor="middle" x="171.83" y="-543.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">S &#160;C1 Objective / Quality, C2 Spec, C3 Design</text>
+</g>
+<!-- S&#45;&gt;A1 -->
+<g id="edge2" class="edge">
+<title>S&#45;&gt;A1</title>
+<path fill="none" stroke="#64748b" d="M171.83,-524.77C171.83,-511.63 171.83,-497 171.83,-497 171.83,-497 356.83,-479 356.83,-479 356.83,-479 378.9,-476.28 406.75,-472.84"/>
+<polygon fill="#64748b" stroke="#64748b" points="407.11,-475.33 413.94,-471.95 406.49,-470.33 407.11,-475.33"/>
+<text text-anchor="middle" x="198.83" y="-499.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Spec, Design</text>
+</g>
+<!-- S&#45;&gt;A2 -->
+<g id="edge4" class="edge">
+<title>S&#45;&gt;A2</title>
+<path fill="none" stroke="#64748b" d="M114.33,-526.11C85.58,-516.55 56.83,-507 56.83,-507 56.83,-507 56.83,-497 56.83,-497 56.83,-497 134.31,-483.49 196.89,-472.59"/>
+<polygon fill="#64748b" stroke="#64748b" points="197.39,-475.06 204.05,-471.34 196.52,-470.09 197.39,-475.06"/>
+<text text-anchor="middle" x="100.83" y="-499.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Quality Requirement</text>
+</g>
+<!-- S&#45;&gt;A3 -->
+<g id="edge6" class="edge">
+<title>S&#45;&gt;A3</title>
+<path fill="none" stroke="#64748b" d="M210.74,-525.46C236.98,-512.15 266.83,-497 266.83,-497 266.83,-497 634.83,-479 634.83,-479 634.83,-479 636.18,-478.69 638.54,-478.14"/>
+<polygon fill="#64748b" stroke="#64748b" points="639.28,-480.55 645.72,-476.47 638.14,-475.64 639.28,-480.55"/>
+<text text-anchor="middle" x="286.83" y="-499.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Objective</text>
+</g>
+<!-- X -->
+<g id="node3" class="node">
+<title>X</title>
+<ellipse fill="#f1f5f9" stroke="#94a3b8" cx="966.83" cy="-546.21" rx="172.57" ry="21.43"/>
+<text text-anchor="middle" x="966.83" y="-543.41" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">X &#160;Operational Context / 利用結果 / 配布条件</text>
+</g>
+<!-- X&#45;&gt;A3 -->
+<g id="edge7" class="edge">
+<title>X&#45;&gt;A3</title>
+<path fill="none" stroke="#64748b" d="M912.23,-526.08C874.79,-512.96 824.94,-495.49 785.5,-481.67"/>
+<polygon fill="#64748b" stroke="#64748b" points="785.89,-479.13 778.27,-479.13 784.23,-483.89 785.89,-479.13"/>
+<text text-anchor="middle" x="869.33" y="-499.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">利用結果</text>
+</g>
+<!-- X&#45;&gt;A4 -->
+<g id="edge9" class="edge">
+<title>X&#45;&gt;A4</title>
+<path fill="none" stroke="#64748b" d="M948.58,-524.78C937.93,-512.86 924.4,-497.71 913.01,-484.96"/>
+<polygon fill="#64748b" stroke="#64748b" points="914.62,-482.98 907.94,-479.28 910.86,-486.33 914.62,-482.98"/>
+<text text-anchor="middle" x="948.33" y="-499.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">配布条件</text>
+</g>
+<!-- A5 -->
+<g id="node8" class="node">
+<title>A5</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M1026.33,-391C1026.33,-391 891.33,-391 891.33,-391 885.33,-391 879.33,-385 879.33,-379 879.33,-379 879.33,-361 879.33,-361 879.33,-355 885.33,-349 891.33,-349 891.33,-349 1026.33,-349 1026.33,-349 1032.33,-349 1038.33,-355 1038.33,-361 1038.33,-361 1038.33,-379 1038.33,-379 1038.33,-385 1032.33,-391 1026.33,-391"/>
+<text text-anchor="middle" x="958.83" y="-373.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">A5 &#160;Readiness Assessment</text>
+<text text-anchor="middle" x="958.83" y="-361.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Operational Evidence</text>
+</g>
+<!-- X&#45;&gt;A5 -->
+<g id="edge11" class="edge">
+<title>X&#45;&gt;A5</title>
+<path fill="none" stroke="#64748b" d="M970.52,-524.93C977.02,-489.26 989.83,-419 989.83,-419 989.83,-419 989.83,-409 989.83,-409 989.83,-409 985.53,-403.73 980.14,-397.12"/>
+<polygon fill="#64748b" stroke="#64748b" points="981.92,-395.32 975.42,-391.33 978.01,-398.51 981.92,-395.32"/>
+<text text-anchor="middle" x="1004.33" y="-455.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">運用環境</text>
+</g>
+<!-- A6 -->
+<g id="node11" class="node">
+<title>A6</title>
+<path fill="#eff6ff" stroke="#2563eb" d="M1006.33,-115C1006.33,-115 921.33,-115 921.33,-115 915.33,-115 909.33,-109 909.33,-103 909.33,-103 909.33,-85 909.33,-85 909.33,-79 915.33,-73 921.33,-73 921.33,-73 1006.33,-73 1006.33,-73 1012.33,-73 1018.33,-79 1018.33,-85 1018.33,-85 1018.33,-103 1018.33,-103 1018.33,-109 1012.33,-115 1006.33,-115"/>
+<text text-anchor="middle" x="963.83" y="-97.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">A6 &#160;Delivery</text>
+<text text-anchor="middle" x="963.83" y="-85.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">出力: Application</text>
+</g>
+<!-- X&#45;&gt;A6 -->
+<g id="edge20" class="edge">
+<title>X&#45;&gt;A6</title>
+<path fill="none" stroke="#64748b" d="M992.34,-525.22C1024.83,-499.75 1076.83,-459 1076.83,-459 1076.83,-459 1076.83,-459 1076.83,-190 1076.83,-190 1026.9,-148.03 993.42,-119.88"/>
+<polygon fill="#64748b" stroke="#64748b" points="994.92,-117.85 987.79,-115.15 991.68,-121.71 994.92,-117.85"/>
+<text text-anchor="middle" x="1095.33" y="-323.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">提供権限</text>
+</g>
+<!-- A1&#45;&gt;R -->
+<g id="edge12" class="edge">
+<title>A1&#45;&gt;R</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M535.44,-436.71C561.62,-404.73 612.34,-342.78 639.9,-309.12"/>
+<polygon fill="#b45309" stroke="#b45309" points="642.15,-310.35 644.76,-303.18 638.25,-307.15 642.15,-310.35"/>
+</g>
+<!-- A2&#45;&gt;R -->
+<g id="edge13" class="edge">
+<title>A2&#45;&gt;R</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M287.81,-436.93C312.29,-399.1 362.83,-321 362.83,-321 362.83,-321 502.43,-304.49 589.89,-294.15"/>
+<polygon fill="#b45309" stroke="#b45309" points="590.28,-296.64 597.14,-293.29 589.69,-291.64 590.28,-296.64"/>
+</g>
+<!-- A3&#45;&gt;R -->
+<g id="edge14" class="edge">
+<title>A3&#45;&gt;R</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M713.47,-436.71C701.97,-405 679.79,-343.8 667.52,-309.96"/>
+<polygon fill="#b45309" stroke="#b45309" points="669.88,-309.09 665.06,-303.18 665.14,-310.81 669.88,-309.09"/>
+</g>
+<!-- A4&#45;&gt;A5 -->
+<g id="edge10" class="edge">
+<title>A4&#45;&gt;A5</title>
+<path fill="none" stroke="#64748b" d="M898.61,-436.92C904.37,-423.77 910.83,-409 910.83,-409 910.83,-409 918.43,-402.98 927.58,-395.74"/>
+<polygon fill="#64748b" stroke="#64748b" points="929.34,-397.56 933.42,-391.11 926.21,-393.61 929.34,-397.56"/>
+<text text-anchor="middle" x="949.83" y="-411.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Release Candidate</text>
+</g>
+<!-- G -->
+<g id="node10" class="node">
+<title>G</title>
+<path fill="#fff7ed" stroke="#c2410c" d="M834.9,-216.03C834.9,-216.03 790.75,-195.97 790.75,-195.97 785.29,-193.48 785.29,-188.52 790.75,-186.03 790.75,-186.03 834.9,-165.97 834.9,-165.97 840.36,-163.48 851.29,-163.48 856.75,-165.97 856.75,-165.97 900.9,-186.03 900.9,-186.03 906.36,-188.52 906.36,-193.48 900.9,-195.97 900.9,-195.97 856.75,-216.03 856.75,-216.03 851.29,-218.52 840.36,-218.52 834.9,-216.03"/>
+<text text-anchor="middle" x="845.83" y="-188.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">G &#160;Gate 3</text>
+</g>
+<!-- A4&#45;&gt;G -->
+<g id="edge18" class="edge">
+<title>A4&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" d="M883.41,-436.84C877.24,-417.43 868.83,-391 868.83,-391 868.83,-391 856.48,-284.16 849.88,-227.05"/>
+<polygon fill="#64748b" stroke="#64748b" points="852.36,-226.53 849.02,-219.67 847.35,-227.11 852.36,-226.53"/>
+<text text-anchor="middle" x="899.83" y="-323.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Release Candidate</text>
+</g>
+<!-- A5&#45;&gt;R -->
+<g id="edge15" class="edge">
+<title>A5&#45;&gt;R</title>
+<path fill="none" stroke="#b45309" stroke-dasharray="5,2" d="M946.28,-348.92C938.06,-335.77 928.83,-321 928.83,-321 928.83,-321 808.04,-305.34 728.04,-294.97"/>
+<polygon fill="#b45309" stroke="#b45309" points="727.9,-292.41 720.43,-293.99 727.25,-297.41 727.9,-292.41"/>
+</g>
+<!-- R&#45;&gt;G -->
+<g id="edge17" class="edge">
+<title>R&#45;&gt;G</title>
+<path fill="none" stroke="#64748b" d="M693.56,-266.91C726.24,-250.83 775.02,-226.84 808.51,-210.36"/>
+<polygon fill="#64748b" stroke="#64748b" points="809.65,-212.61 815,-207.17 807.43,-208.08 809.65,-212.61"/>
+<text text-anchor="middle" x="760.33" y="-241.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">Report</text>
+</g>
+<!-- G&#45;&gt;A6 -->
+<g id="edge19" class="edge">
+<title>G&#45;&gt;A6</title>
+<path fill="none" stroke="#64748b" d="M868.86,-171.46C887.17,-156.71 912.96,-135.95 933.05,-119.78"/>
+<polygon fill="#64748b" stroke="#64748b" points="934.79,-121.62 938.81,-115.14 931.62,-117.69 934.79,-121.62"/>
+<text text-anchor="middle" x="955.83" y="-135.8" font-family="Noto Sans CJK JP" font-size="9.00" fill="#334155">承認済み Candidate</text>
+</g>
+<!-- O -->
+<g id="node12" class="node">
+<title>O</title>
+<path fill="#ecfdf5" stroke="#059669" d="M998.83,-36C998.83,-36 928.83,-36 928.83,-36 922.83,-36 916.83,-30 916.83,-24 916.83,-24 916.83,-12 916.83,-12 916.83,-6 922.83,0 928.83,0 928.83,0 998.83,0 998.83,0 1004.83,0 1010.83,-6 1010.83,-12 1010.83,-12 1010.83,-24 1010.83,-24 1010.83,-30 1004.83,-36 998.83,-36"/>
+<text text-anchor="middle" x="963.83" y="-15.2" font-family="Noto Sans CJK JP" font-size="11.00" fill="#0f172a">O &#160;Application</text>
+</g>
+<!-- A6&#45;&gt;O -->
+<g id="edge21" class="edge">
+<title>A6&#45;&gt;O</title>
+<path fill="none" stroke="#64748b" d="M963.83,-72.78C963.83,-63.73 963.83,-52.98 963.83,-43.48"/>
+<polygon fill="#64748b" stroke="#64748b" points="966.35,-43.39 963.83,-36.19 961.31,-43.39 966.35,-43.39"/>
+</g>
+</g>
+</svg>
+</div></section></main></html>

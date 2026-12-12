@@ -10,3 +10,8 @@
 - [v0.2 クラスタリング](docs/history/v0.2.md)
 - [v0.3 現行ベースライン](docs/architecture/overview.md)
 - [Control Plane](docs/governance/control-plane.md)
+- [最新ユーザーレビュー](docs/reviews/v0.3/user-feedback.md)
+- [データフロー図](docs/reviews/v0.3/dataflow.html)
+- [統合概念の監査](docs/reviews/v0.3/concept-audit.md)
+- [既知の欠落 GAP-01〜13](docs/reviews/v0.3/known-gaps.md)
+- [次版への変更候補 REV-01〜16](docs/reviews/v0.3/change-register.md)
