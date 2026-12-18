@@ -23,14 +23,14 @@
 
 ## 3. 次に決めたいこと（v0.4レビュー対応）
 
-追加レビューは[UF-12〜21](docs/reviews/v0.3/user-feedback.md)、判断は[D-14〜23](docs/governance/decisions.md)、改訂候補は[proposals.md](docs/reviews/v0.3/proposals.md)を参照。旧節番号の対応は内容から復元した。第1回のCP-03は依頼記録の単位と効力の範囲を確定した（D-21、UF-20）。C1〜C3合同レビューで境界、責務配置、越境協調、工程内の承認を確定した（D-22・D-23、UF-21）。次にVerification（C4）の検証資産・Evidence・ビルド成果物をレビューする。PM連携を後に回す順序は未決。
+追加レビューは[UF-12〜22](docs/reviews/v0.3/user-feedback.md)、判断は[D-14〜25](docs/governance/decisions.md)、改訂候補は[proposals.md](docs/reviews/v0.3/proposals.md)を参照。旧節番号の対応は内容から復元した。第1回のCP-03は依頼記録の単位と効力の範囲を確定した（D-21、UF-20）。C1〜C3合同レビューで境界、責務配置、越境協調、工程内の承認を確定した（D-22・D-23、UF-21）。C4の検証の分担、候補生成、証跡再利用を確定した（D-24・D-25、UF-22）。次はC4→C5の成果物契約とC5の追加確認・差し戻し範囲をレビューする。手順・事例・保留案は[設計レビューの詳細](docs/design-details/review-details.md)を参照。PM連携を後に回す順序は未決。
 
 | 議題 | 決めること | 関連 |
 |---|---|---|
 | Control Plane | 正式Schema、回答・差し戻しの詳細、解消条件、ダッシュボードとの責務境界 | REV-01〜03、D-06〜07・14・17〜21 |
 | Structural Engineering | [知識境界・責務配置と工程内承認](docs/clusters/03-structural.md#c3レビュー後の確定方針)は設計反映済み。Structural Unitの種別保持や正式Schemaは別途検討 | REV-04〜06、D-15・22・23、GAP-04〜06 |
 | Project Management | WBS / Work Package / Task / Dependency Graphの分離、C4内か横断Orchestration Planeか、書き込み範囲・共有リソース・完了条件・安全な並列性 | REV-07〜08、GAP-07 |
-| Verification | 仕様側の合格条件と実行可能検証の区別、Method / Artifact / Oracle / Adapter / Evidenceの責務、検証資産の生成タイミング、実行結果と成果物バージョンの対応、失効、検証有効性 | REV-09〜12、GAP-08〜10 |
+| Verification | [検証の分担・候補・証跡の契約](docs/clusters/04-implementation.md#c4レビュー後の確定方針)を反映済み。実行手順・詳細Schema・細かな失効は別途 | REV-09〜12、GAP-08〜10 |
 | Assurance | C4との検証重複解消、Evidence Assessment、最終成果物の生成、差し戻し経路、外部Evaluation、Release Policy、Assurance Reportと提供承認 | REV-13〜15、D-16、GAP-10〜13 |
 | 統合概念と残存GAP | Objective/Capability、Stakeholder/Actor、Concept、Interaction、Risk/EIR、Acceptance Criterionなど意味・粒度の差異、生成元の欠落 | REV-16、GAP-01〜03、concept-audit |
 | 統合チェック | 採否を反映した全クラスタの入出力・プロセス依存、ゲート数、共通契約・横断機構を再評価してv0.4のレビュー案を作る | 全REV/GAP |

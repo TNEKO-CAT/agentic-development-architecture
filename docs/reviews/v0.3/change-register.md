@@ -12,9 +12,9 @@
 | REV-06 | Structural | Knowledgeに対するユーザー介入点 | 採用・設計反映。C3工程内の境界判断とGate 2の全体承認を区別（D-23） |
 | REV-07 | Project Management | WBS、Work Package、Task Breakdown等の既存PM用語 | 方針確定、採用する型は未決 |
 | REV-08 | Orchestration | 横断Orchestration Plane | 未決。設計手法完成後のPM連携という意見あり（UF-16） |
-| REV-09 | Verification | MethodとExecutable Artifactを必須とし、非自動検証を仕様側へ | 方針確定、詳細未決 |
+| REV-09 | Verification | MethodとExecutable Artifactを必須とし、非自動検証を仕様側へ | 方針確定。C2・C3の判定根拠とC4の検証設計を分離（D-10・24）、実行手順は未決 |
 | REV-10 | Verification | 差し替え可能なVerification Adapter、要件から共用環境を導く案 | 交換可能性は方針確定。具体化は提案（UF-17の対応は推定） |
-| REV-11 | Verification | Evidenceのバージョン対応・構造化 | 提案 |
+| REV-11 | Verification | Evidenceの対象版への対応と再利用 | 方針確定（D-24・25）。Schema・詳細失効とリリース時の全件チェックは未決 |
 | REV-12 | Implementation | 通常時の必須人間レビューを不要にする | 方針確定 |
 | REV-13 | Assurance | Evidence Assessmentを中心とした再構成 | 不足を該当工程に戻す方針は確定（D-16）。再構成の詳細は提案 |
 | REV-14 | Assurance | Release Policy | 提案 |
