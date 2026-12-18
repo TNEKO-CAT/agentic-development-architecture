@@ -56,6 +56,6 @@ Review Packageは差分、判断が必要な箇所、根拠、代替案、トレ
 | 契約を維持した内部実装 | 原則Gate 3 |
 | Refactoring・テスト追加 | 自動検証、提供承認は既存ポリシーに従う |
 
-承認対象にIDとバージョンを付与し、依存元を記録する。Agentが承認済み成果物を暗黙に変更してはならない。実際の書き込み権限や承認の失効規則は未設計。
+承認対象にIDとバージョンを付与し、依存元を記録する。[Gate 1](../architecture/overview.md#gate-1の承認と仕様成果物)の承認対象はC1・C2の対応する版の組（D-32）。Agentが承認済み成果物を暗黙に変更してはならない。実際の書き込み権限や承認の失効規則は未設計。
 
 Traceabilityは多対多。Forward / Backward Traceability、Impact / Coverage / Consistency / Staleness Analysisで未実装、根拠のない実装、変更影響、未検証、矛盾、陳腐化を検出する構想。

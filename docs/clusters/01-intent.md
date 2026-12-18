@@ -33,7 +33,7 @@ GORE、Requirements Engineering、Impact Mapping、Quality Attribute Analysisの
 
 ## 境界とレビュー
 
-C2へ渡すRequirementsには目的、成功条件、機能・品質要求、スコープ、制約、ステークホルダーと、該当する要求上のRiskが含まれる。C1の単独承認は通常不要。Gate 1でC2の成果物と合わせて目的・要求・範囲の妥当性を確認する。
+C2へ渡すRequirementsには目的、成功条件、機能・品質要求、スコープ、制約、ステークホルダーと、該当する要求上のRiskが含まれる。Requirements SpecificationはC1の独立した正本・出力であり、C2はその版を参照する。[Gate 1](../architecture/overview.md#gate-1の承認と仕様成果物)ではC2のApplication Specificationの対応版と一度に承認する。C1単独の必須ゲートは追加しない（D-32）。
 
 ### C2との主体の区別
 

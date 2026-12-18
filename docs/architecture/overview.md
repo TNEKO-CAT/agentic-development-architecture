@@ -32,6 +32,8 @@ MDDは不採用。図や構造化した情報モデルの使用は可。SDDは�
 
 ## データフロー（概略）
 
+以下はv0.3の原案図。Gate 1の現在の承認対象は[Gate 1の承認と仕様成果物](#gate-1の承認と仕様成果物)を参照。
+
 ```mermaid
 flowchart TD
     A[Problem / Desire] --> C1[Intent Engineering]
@@ -51,6 +53,8 @@ flowchart TD
 外部入力要求・上流への変更要求はControl Plane経由。直列なのは成果物と承認の依存関係であり、内部活動の順序を固定するウォーターフォールではない。クラスタ内で分析・具体化・検証・修正を反復する。外部入力が不足すれば依存する処理のみ停止し、独立した作業は継続する。
 
 ## 3レビューゲート
+
+Gate 1の「含む／参照」はv0.3原案の表記。確定した承認対象は[Gate 1の承認と仕様成果物](#gate-1の承認と仕様成果物)を参照。
 
 | Gate | 承認対象 | ユーザーが掌握するもの |
 |---|---|---|
@@ -99,6 +103,7 @@ v0.3の段階ではOrchestration Plane / Verification Infrastructureは独立し
 上は比較用のv0.3ベースライン。採用済みの次版向け方針は以下の各本文を参照する。新しい版や全体の承認を意味しない。
 
 - [Control Plane：依頼と回答の正本](../governance/control-plane.md#依頼記録の単位cp-03確定方針)（D-21）
+- [Gate 1：C1・C2の独立した正本の対応版を承認](#gate-1の承認と仕様成果物)（D-32）
 - [C1：Riskの担当とRequirementsでの受け渡し](../clusters/01-intent.md#riskの担当と受け渡し)（D-31）
 - [C2：必要なActorを仕様設計で定義](../clusters/02-behavior.md#actorの配置)（D-28）
 - [C2：要求と結果、受け入れ条件と具体例を区別](../clusters/02-behavior.md#interactionと受け入れ条件)（D-29・D-30）
@@ -107,3 +112,11 @@ v0.3の段階ではOrchestration Plane / Verification Infrastructureは独立し
 - [C5：提供候補への証跡適用とGate 3への引き渡し](../clusters/05-assurance.md#c5レビュー後の確定方針)（D-26・D-27）
 
 [意思決定台帳](../governance/decisions.md)は採否と理由を記録する。作業手順・例・保留案は[設計レビューの詳細](../design-details/review-details.md)に分ける。
+
+### Gate 1の承認と仕様成果物
+
+[D-32](../governance/decisions.md)で確定。工程ごとに何を入力し何を出力するかを明確にするため、C1のRequirements SpecificationとC2のApplication Specificationは別の正本として扱い、それぞれ版を持つ。
+
+- [C1](../clusters/01-intent.md)は目的・範囲・要求などをRequirements Specificationとして出力する。[C2](../clusters/02-behavior.md)はその特定版と業務知識・利用文脈を入力とし、振る舞い・受け入れ条件をApplication Specificationとして出力する。C1の内容をC2の正本に複製しない。
+- 既存のGate 1では、C2が根拠にしたRequirements Specificationの版と、それに対応するApplication Specificationの版を、組として一度に承認する。C1単独の必須ゲートは追加しない。別の版に差し替えた組を、元の組への承認だけで承認済みとは扱わない。
+- 後工程は、その組に含まれる承認済みの仕様要素を根拠として参照できる。これは承認対象を定める方針であり、記録形式、再承認・失効・再開の具体的な規則は定めない。

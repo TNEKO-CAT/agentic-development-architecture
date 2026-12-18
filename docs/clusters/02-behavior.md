@@ -4,7 +4,7 @@
 
 ## 公開契約
 
-- Input: Requirements Specification, Domain Knowledge, Interaction Context
+- Input: Requirements Specification（C1の正本の特定版）, Domain Knowledge, Interaction Context
 - Output: Application Specification
 - C1のRequirementsに記録された[Risk](01-intent.md#riskの担当と受け渡し)のうち、挙動や受け入れ条件に関わるものを参照する。
 - External Inputs: 現実の業務ルール、用語の意味、状態遷移の許可条件、例外判断、UI / UXに関する製品判断
@@ -44,6 +44,8 @@ Ruleは一般則、Behavior Exampleは具体例。例えばRULE-001「承認済�
 状態・挙動から新しい業務ルールが必要になればSemantic Discoveryへ戻る。Commandは要求、Eventは発生事実として区別する。
 
 ## Gate 1 — Specification
+
+Application SpecificationはC2の独立した正本であり、根拠にしたC1のRequirements Specificationの版を参照する。[Gate 1](../architecture/overview.md#gate-1の承認と仕様成果物)ではこの対応版の組を一度に承認する（D-32）。
 
 | レビュー対象 | 確認すること |
 |---|---|
