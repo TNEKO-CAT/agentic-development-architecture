@@ -1,6 +1,6 @@
-# 現行ベースライン：v0.3
+# 現行アーキテクチャ
 
-状態：会話で提示したv0.3の設計案。レビュー前の内容を正本として保存する。レビューで発見した欠落や変更候補は別管理し、ここへ先行反映しない。
+v0.3をベースラインとし、レビューで採択した方針を反映する。次版の確定や実装を意味しない。レビュー前の接続は[v0.3原案のデータフロー図](../reviews/v0.3/dataflow.html)を参照。
 
 ## 目的と設計原則
 
@@ -20,49 +20,53 @@
 
 MDDは不採用。図や構造化した情報モデルの使用は可。SDDは独立工程ではなく全体思想。手法の名称より解決する課題と入出力に着目する。
 
-## Execution Plane：2領域、5クラスタ、29プロセス
+## 工程間の入出力
 
-| 領域 | クラスタ | 主入力（上位成果物は累積参照） | 主出力 | 問題 |
-|---|---|---|---|---|
-| Specification | [C1 Intent Engineering](../clusters/01-intent.md) | Problem / Desire、Business Context | Requirements Specification | 意図の曖昧性 |
-| Specification | [C2 Behavior Engineering](../clusters/02-behavior.md) | Requirements Specification、Domain Knowledge、Interaction Context | Application Specification | 仕様の曖昧性 |
-| Development | [C3 Structural Engineering](../clusters/03-structural.md) | Application Specification、Design Context、Change Drivers | Software Design Specification | 実現構造の不確定性 |
-| Development | [C4 Implementation Engineering](../clusters/04-implementation.md) | Application Specification、Software Design Specification、Implementation Context | Application Candidate、Verification Evidence | 仕様・設計と実装の乖離 |
-| Development | [C5 Assurance Engineering](../clusters/05-assurance.md) | Candidate、Evidence、Approved Specifications、Operational Context | Release Candidate、Assurance Report、承認後Application | 実装と利用価値の乖離 |
+仕様領域のC1・C2と、開発領域のC3〜C5で構成する。上位成果物は直前の工程から受け取るものだけに限らず、必要な版を参照する。
 
-## データフロー（概略）
+| 工程 | 主入力と生成元 | 主出力と受け取り先 |
+|---|---|---|
+| [C1 Intent Engineering](../clusters/01-intent.md) | Problem / Desire、Business Context | Requirements Specificationの版 → C2。Gate 1では対応するC2の版と一緒に承認する |
+| [C2 Behavior Engineering](../clusters/02-behavior.md) | C1のRequirements Specificationの特定版、業務知識、利用文脈 | C1の参照版を明示したApplication Specification → Gate 1 |
+| [C3 Structural Engineering](../clusters/03-structural.md) | Gate 1で承認したC1・C2の対応版、Design Context（現実の変更予定や制約など） | 責務配置・公開契約・依存関係と適合の観点を記したSoftware Design Specification → Gate 2 |
+| [C4 Implementation Engineering](../clusters/04-implementation.md) | Gate 1の承認済み仕様、Gate 2の承認済み設計、Implementation Context | Application Candidateの版と、対象版・判定根拠・検証資産・関連実行条件をたどれるVerification Evidence → C5 |
+| [C5 Assurance Engineering](../clusters/05-assurance.md) | C4の候補と証跡、Gate 1の承認済み仕様、Gate 2の承認済み設計、配布・運用の前提 | 元のC4候補の版をたどれるRelease Candidateと、その提供候補版に対応するAssurance Report → Gate 3。提供承認と必要な提供権限を得た後にApplicationを提供する |
 
-以下はv0.3の原案図。Gate 1の現在の承認対象は[Gate 1の承認と仕様成果物](#gate-1の承認と仕様成果物)を参照。
+外部前提は、それを必要とする工程が利用できる根拠を確認し、不足していれば[Control Plane](../governance/control-plane.md)を通じて要求する。
+
+## データフロー（通常経路）
 
 ```mermaid
 flowchart TD
-    A[Problem / Desire] --> C1[Intent Engineering]
-    C1 -->|Requirements Specification| C2[Behavior Engineering]
-    C2 -->|Application Specification| G1{Gate 1: Specification}
-    G1 --> C3[Structural Engineering]
-    C3 -->|Software Design Specification| G2{Gate 2: Design}
-    G1 --> C4[Implementation Engineering]
-    G2 --> C4
-    C4 -->|Application Candidate / Verification Evidence| C5[Assurance Engineering]
-    G1 --> C5
-    G2 --> C5
-    C5 -->|Release Candidate / Assurance Report| G3{Gate 3: Acceptance / Release}
-    G3 --> D[Application]
+    P["Problem / Desire・Business Context"] --> C1["C1 Intent Engineering"]
+    C1 -->|Requirements Specificationの特定版| C2["C2 Behavior Engineering"]
+    C1 -->|C2が参照したRequirementsの版| G1{"Gate 1：対応版の組を承認"}
+    C2 -->|Application Specificationの対応版| G1
+    G1 -->|承認済み仕様の対応版| C3["C3 Structural Engineering"]
+    C3 -->|Software Design Specificationの版| G2{"Gate 2：構造設計を承認"}
+    G1 -->|承認済み仕様の対応版| C4["C4 Implementation Engineering"]
+    G2 -->|承認済み設計の版| C4
+    C4 -->|Application Candidateの版とVerification Evidence| C5["C5 Assurance Engineering"]
+    G1 -->|承認済み仕様の対応版| C5
+    G2 -->|承認済み設計の版| C5
+    C5 -->|Release Candidateの版と対応するAssurance Report| G3{"Gate 3：対象版の提供可否を承認"}
+    G3 -->|提供承認| DEL["C5 Delivery"]
+    DEL --> APP["Application"]
 ```
 
-外部入力要求・上流への変更要求はControl Plane経由。直列なのは成果物と承認の依存関係であり、内部活動の順序を固定するウォーターフォールではない。クラスタ内で分析・具体化・検証・修正を反復する。外部入力が不足すれば依存する処理のみ停止し、独立した作業は継続する。
+矢印は確定成果物と承認の依存関係を表す。通常依存は非循環であり、工程内での反復を妨げない。差し戻しは次の例外経路に分ける。
+
+**差し戻しと再開（D-33〜35）**：不足を見つけた工程からControl Planeを通じて生成元へ戻す。生成元が根拠とともに再提出し、受け取る工程が不足の解消を確認する。Control Planeが必要な版・既存承認・依頼結果を照合し、該当処理だけ再開可能にする。[変更候補と再承認](../governance/control-plane.md#変更候補と再承認の振り分け) ／ [不足の解消確認と再開](../governance/control-plane.md#不足の解消確認と再開)
 
 ## 3レビューゲート
 
-Gate 1の「含む／参照」はv0.3原案の表記。確定した承認対象は[Gate 1の承認と仕様成果物](#gate-1の承認と仕様成果物)を参照。
-
 | Gate | 承認対象 | ユーザーが掌握するもの |
 |---|---|---|
-| 1 Specification | Application Specification（Requirementsを含む／参照） | WHY / WHAT：目的、範囲、業務ルール、状態、利用シナリオ、期待挙動、受け入れ条件 |
-| 2 Design | Software Design Specification | HOW：知識の隠蔽、責務、構造、モジュール粒度、公開契約、依存、品質と変更のトレードオフ |
-| 3 Acceptance / Release | Release Candidate、Assurance Report | RESULT：動く成果、品質証跡、既知の制限、未検証事項、提供可否 |
+| 1 Specification | [C1のRequirementsの版と、対応するC2のApplication Specificationの版の組](#gate-1の承認と仕様成果物) | WHY / WHAT：目的、範囲、業務ルール、状態、利用シナリオ、期待挙動、受け入れ条件 |
+| 2 Design | Software Design Specificationの対象版 | HOW：知識の隠蔽、責務、構造、モジュール粒度、公開契約、依存、品質と変更のトレードオフ |
+| 3 Acceptance / Release | Release Candidateの対象版と、その版に対応するAssurance Report | RESULT：動く成果、品質証跡、既知の制限、未検証事項、提供可否 |
 
-通常時C1単体・C4には必須レビューゲートを設けない。外部情報要求や上位への変更要求は例外として発行できる。変更のない承認は再要求しない構想だが、有効性判定の厳密な規則は未定義。
+C1単独・C4には通常の必須ゲートを設けない。初回または承認済み境界の変更時のC3工程内の個別承認（D-23）は、Gate 2の全体承認と区別する。承認を維持できる条件と再承認は[D-34](../governance/control-plane.md#変更候補と再承認の振り分け)に従う。
 
 ## クラスタ共通インターフェース（概念）
 
@@ -81,7 +85,7 @@ DevelopmentCluster<I, O>
 
 Execution Planeが変換を担当し、Control PlaneがExternal Input Resolution、Human Authority、Review Gate、Decision Management、Artifact Management、Traceability、Change Control、Automated Validationを担当する。能力と権限を分離する。実際の強制にはプロンプトのほか、書き込み制御、CI、権限管理等が必要。
 
-v0.3の段階ではOrchestration Plane / Verification Infrastructureは独立した横断機構としてまだ定義していない。
+PM／Orchestrationの導入は本体の設計を終えた後の接続工程で扱う。Orchestration PlaneやVerification Infrastructureは、現時点では独立した横断機構として定義しない。後続のため、ここでは成果物と承認の依存関係を明示する。
 
 ## 共通情報の区別
 
@@ -100,7 +104,7 @@ v0.3の段階ではOrchestration Plane / Verification Infrastructureは独立し
 
 ## レビューで確定したアーキテクチャ
 
-上は比較用のv0.3ベースライン。採用済みの次版向け方針は以下の各本文を参照する。新しい版や全体の承認を意味しない。
+上の入出力と通し図には採用済みの方針を反映した。各方針の確定範囲は以下の本文を参照する。
 
 - [Control Plane：依頼と回答の正本](../governance/control-plane.md#依頼記録の単位cp-03確定方針)（D-21）
 - [Control Plane：変更候補の着手と再承認の振り分け](../governance/control-plane.md#変更候補と再承認の振り分け)（D-33・D-34）

@@ -17,7 +17,7 @@
 
 | 順序 | 入力 | 作業と出力 |
 |---|---|---|
-| 1. 必要な責務と変更理由の整理 | 承認済みApplication Specification（Behavior、Rule、Invariant、Scenario）、Design Context、Change Drivers | 必要な役割・保証を根拠とともに洗い出す。まだ担当を固定しない。Knowledge Ownershipは維持する |
+| 1. 必要な責務と変更理由の整理 | Gate 1の承認済み仕様（Behavior、Rule、Invariant、Scenarioなど）、Design Context（現実の変更予定や制約など） | 必要な役割・保証を根拠とともに洗い出す。C3が変更理由を分析し、Change Driverとして扱う。まだ担当を固定せず、Knowledge Ownershipは維持する |
 | 2. 知識境界案の作成と仮配置 | 必要な責務、Knowledge Ownership、Change Drivers、Scenario | 同じ変更理由で変わる知識を同じ境界に置く。パッケージ境界候補に主要な責務を仮配置し、シナリオを通して越境する依頼・保証をCollaborationとして抽出する。越境協調はInterfaceで表す |
 | 3. 境界の個別承認 | 境界案、変更理由、隠す知識、主要責務の仮配置、越境点、比較した代替案 | 初回の分割、または既に承認した知識境界の新設・分割・統合・知識移管では、ユーザーが境界をレビューし、介入・承認する。対象の境界に依存する確定だけを保留し、独立した作業は続ける |
 | 4. 構造設計の確定 | 境界の個別判断、必要な責務、仮配置とCollaboration | 全責務の担当境界と公開契約・依存制約を確定し、仕様上の各責務→担当境界→必要な公開契約（Interfaceと保証）→何を照合すれば設計に適合すると言えるかをSoftware Design Specificationに記録する（具体的な検証資産はC4で扱う）。未割当や矛盾はC3内で解消する |

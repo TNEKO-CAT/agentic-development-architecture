@@ -11,25 +11,27 @@
 | 優先 | ファイル | 目的 |
 |---|---|---|
 | 1 | [意思決定台帳](docs/governance/decisions.md) | ユーザーの明示方針と作業ベースラインの区別 |
-| 2 | [現行v0.3](docs/architecture/overview.md) | 2領域、5クラスタ、29プロセス、3ゲート、Control Plane |
+| 2 | [現行アーキテクチャ](docs/architecture/overview.md) | v0.3ベースラインと採択済み方針、5クラスタ、3ゲート、Control Plane |
 | 3 | [最新ユーザーレビュー](docs/reviews/v0.3/user-feedback.md) | 設計思想・要求・確認事項 |
 | 4 | [変更候補台帳](docs/reviews/v0.3/change-register.md) | REV-01〜16の採否・状態 |
-| 5 | [既知の欠落](docs/reviews/v0.3/known-gaps.md) | GAP-01〜13の未解決接続 |
+| 5 | [既知の欠落](docs/reviews/v0.3/known-gaps.md) | GAP-01〜13の対応状況と保留事項 |
 | 6 | [対応案](docs/reviews/v0.3/proposals.md) | 詳細な変更候補と根拠 |
 | 7 | [意味・粒度の監査](docs/reviews/v0.3/concept-audit.md) | 統合概念の妥当性・トレードオフ |
-| 8 | [現行データフロー図](docs/reviews/v0.3/dataflow.html) | 全体＋各クラスタ内の依存関係 |
+| 8 | [現行の通し図と入出力](docs/architecture/overview.md#工程間の入出力) ／ [v0.3原案図](docs/reviews/v0.3/dataflow.html) | 現行の工程間接続と、比較用の原案 |
+
+[工程間の通し確認](docs/reviews/v0.3/integration-check.md)に、正常経路と差し戻し経路の照合結果を残す。
 
 各クラスタの詳細は `docs/clusters/`、初期思想と歴史は `docs/history/`。必要な範囲だけ読み、過去の全コンテキストを毎回読み込まなくてよい。
 
 ## 3. 次に決めたいこと（v0.4レビュー対応）
 
-追加レビューは[UF-12〜29](docs/reviews/v0.3/user-feedback.md)、判断は[D-14〜35](docs/governance/decisions.md)、改訂候補は[proposals.md](docs/reviews/v0.3/proposals.md)を参照。旧節番号の対応は内容から復元した。第1回のCP-03は依頼記録の単位と効力の範囲を確定した（D-21、UF-20）。C1〜C3合同レビューで境界、責務配置、越境協調、工程内の承認を確定した（D-22・D-23、UF-21）。C4の検証の分担、候補生成、証跡再利用を確定した（D-24・D-25、UF-22）。C5の証跡適用・提供固有の確認、Gate 3への引き渡しを確定した（D-26・D-27、UF-23）。手順・事例・保留案は[設計レビューの詳細](docs/design-details/review-details.md)を参照。PM連携を後に回す順序は未決。
+追加レビューは[UF-12〜29](docs/reviews/v0.3/user-feedback.md)、判断は[D-14〜35](docs/governance/decisions.md)、改訂候補は[proposals.md](docs/reviews/v0.3/proposals.md)を参照。旧節番号の対応は内容から復元した。第1回のCP-03は依頼記録の単位と効力の範囲を確定した（D-21、UF-20）。C1〜C3合同レビューで境界、責務配置、越境協調、工程内の承認を確定した（D-22・D-23、UF-21）。C4の検証の分担、候補生成、証跡再利用を確定した（D-24・D-25、UF-22）。C5の証跡適用・提供固有の確認、Gate 3への引き渡しを確定した（D-26・D-27、UF-23）。手順・事例・保留案は[設計レビューの詳細](docs/design-details/review-details.md)を参照。PM／Orchestrationの導入は、設計本体の完成後に接続する別工程として扱う。配置や運用方法は未決。
 
 | 議題 | 決めること | 関連 |
 |---|---|---|
-| Control Plane | [変更候補の着手・再承認を振り分ける方針](docs/governance/control-plane.md#変更候補と再承認の振り分け)は確定。[不足の解消確認と再開](docs/governance/control-plane.md#不足の解消確認と再開)はD-35で確定。正式Schema、詳細な判定手順・状態遷移、ダッシュボードとの責務境界は別途 | REV-01〜03、D-06〜07・14・17〜21 |
+| Control Plane | [変更候補の着手・再承認を振り分ける方針](docs/governance/control-plane.md#変更候補と再承認の振り分け)は確定。[不足の解消確認と再開](docs/governance/control-plane.md#不足の解消確認と再開)はD-35で確定。正式Schema、詳細な判定手順・状態遷移、ダッシュボードとの責務境界は別途 | REV-01〜03、D-06・07・14・17〜21・33〜35 |
 | Structural Engineering | [知識境界・責務配置と工程内承認](docs/clusters/03-structural.md#c3レビュー後の確定方針)は設計反映済み。Structural Unitの種別保持や正式Schemaは別途検討 | REV-04〜06、D-15・22・23、GAP-04〜06 |
-| Project Management | WBS / Work Package / Task / Dependency Graphの分離、C4内か横断Orchestration Planeか、書き込み範囲・共有リソース・完了条件・安全な並列性 | REV-07〜08、GAP-07 |
+| Project Management / Orchestration | 本体には追加しない。成果物・承認・依存を本体で明示し、WBSやTask、配置、安全な並列実行は後続の接続工程で扱う | REV-07〜08、GAP-07 |
 | Verification | [検証の分担・候補・証跡の契約](docs/clusters/04-implementation.md#c4レビュー後の確定方針)を反映済み。実行手順・詳細Schema・細かな失効は別途 | REV-09〜12、GAP-08〜10 |
 | Assurance | [証跡適用とGate 3の成果物契約](docs/clusters/05-assurance.md#c5レビュー後の確定方針)は確定。Release Policy、全件チェックと公開条件は保留 | REV-13〜15、D-16・26・27、GAP-10〜13 |
 | 統合概念と残存GAP | [Actorの配置](docs/clusters/02-behavior.md#actorの配置)と[Interaction・受け入れ条件の正本](docs/clusters/02-behavior.md#interactionと受け入れ条件)はC2で確定。[Riskの分担と受け渡し](docs/clusters/01-intent.md#riskの担当と受け渡し)はC1に反映（D-31） | REV-16、GAP-01〜03、concept-audit |
