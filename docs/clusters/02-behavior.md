@@ -1,5 +1,7 @@
 # C2 — Behavior Engineering (v0.3)
 
+[レビュー後のActorの確定方針](#actorの配置)はv0.3原案より優先する。
+
 ## 公開契約
 
 - Input: Requirements Specification, Domain Knowledge, Interaction Context
@@ -51,3 +53,9 @@ Ruleは一般則、Behavior Exampleは具体例。例えばRULE-001「承認済�
 | Acceptance Criterion | 何をもって正しいとするか |
 
 内部パッケージ・技術選択はまだ承認対象ではない。
+
+## Actorの配置
+
+[D-28](../governance/decisions.md)で確定。ActorはC2の仕様要素として残す。C1のRequirements SpecificationにあるStakeholderと利用文脈を根拠に、誰・何が関わるかによって権限・挙動・外部との契約が変わる場合に、C2の仕様設計でActorを定義し、Application Specificationの該当するScenarioやInteractionに対応付ける。StakeholderをすべてActorに変換せず、外部システムも必要に応じて扱う。
+
+ActorはC1やC2への必須の事前入力でも、独立した成果物でもない。Actorを区別する必要のない挙動には要求しない。必要なのに確定できない場合は不要と扱わず、根拠を確認し、必要なら外部入力を求める。原案のInteraction DiscoveryにあるActorはC2で定義した場合のみ参照する。

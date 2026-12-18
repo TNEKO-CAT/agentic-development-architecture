@@ -35,3 +35,6 @@ GORE、Requirements Engineering、Impact Mapping、Quality Attribute Analysisの
 
 C2へ渡すRequirementsには目的、成功条件、機能・品質要求、スコープ、制約、ステークホルダーが含まれる。C1の単独承認は通常不要。Gate 1でC2の成果物と合わせて目的・要求・範囲の妥当性を確認する。
 
+### C2との主体の区別
+
+C1が渡すのは、目的や成果の影響を受けるStakeholderの情報。仕様上の役割としてActorを置くか、その役割をどう区別するかは[C2](02-behavior.md#actorの配置)で扱う（D-28）。

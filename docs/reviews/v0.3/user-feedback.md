@@ -76,3 +76,7 @@ CP-03からC4を棚卸しし、採用済みの判断を残したまま、責務�
 ## C5 Assuranceレビュー（UF-23）
 
 ユーザーは1B・2Bを採用。C4が作る版付き証跡についてC5が提供候補への適用可否を判断し、配布・運用固有の確認を担う。C5はRelease Candidateと対象版のAssurance ReportをGate 3に渡す。機械検証の証跡と外部Evaluation、既知の制限・未確認事項は区別し、提供可否は人が決める。全件チェックの時期・実際の公開条件は今回の確定対象ではない。[D-26・D-27](../../governance/decisions.md)を参照。
+
+## Actorの配置（UF-24）
+
+ユーザーはActorを要素として維持し、C2の仕様設計で改めて配置する方針を採用した。必要な場合にActorをApplication Specificationの中で定義し、不要な場合は必須にしない。C1のStakeholderとは区別する。[D-28](../../governance/decisions.md)を参照。

@@ -19,7 +19,7 @@
 | REV-13 | Assurance | Evidence Assessmentを中心とした再構成 | C4の証跡の適用可否、提供固有の確認、Reportの生成責任を確定（D-16・26・27）。手順は未決 |
 | REV-14 | Assurance | Release Policy | 提案 |
 | REV-15 | Assurance | Verificationと外部Evaluationの分離 | 機械検証の証跡・外部Evaluation・未確認事項を区別（D-27）。詳細な評価モデルは未決 |
-| REV-16 | Information Model | 期待結果と受け入れ条件の対応、Public Contractに含める副作用の範囲 | 請求書通知の保証と通常の非循環依存は確定（UF-21、D-22）。受け入れ条件との対応、Risk・Actorの生成元・Interactionの分類などは引き続き検討 |
+| REV-16 | Information Model | 期待結果と受け入れ条件の対応、Public Contractに含める副作用の範囲 | 請求書通知の保証と通常の非循環依存は確定（UF-21、D-22）。Actorは必要時にC2で定義（D-28）。受け入れ条件との対応、Riskの入出力、Interactionの分類などは引き続き検討 |
 
 詳細：[対応案](proposals.md)、[ユーザーレビュー](user-feedback.md)、[意味・粒度の監査](concept-audit.md)、[既知の欠落](known-gaps.md)。
 

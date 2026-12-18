@@ -23,7 +23,7 @@
 
 ## 3. 次に決めたいこと（v0.4レビュー対応）
 
-追加レビューは[UF-12〜23](docs/reviews/v0.3/user-feedback.md)、判断は[D-14〜27](docs/governance/decisions.md)、改訂候補は[proposals.md](docs/reviews/v0.3/proposals.md)を参照。旧節番号の対応は内容から復元した。第1回のCP-03は依頼記録の単位と効力の範囲を確定した（D-21、UF-20）。C1〜C3合同レビューで境界、責務配置、越境協調、工程内の承認を確定した（D-22・D-23、UF-21）。C4の検証の分担、候補生成、証跡再利用を確定した（D-24・D-25、UF-22）。C5の証跡適用・提供固有の確認、Gate 3への引き渡しを確定した（D-26・D-27、UF-23）。手順・事例・保留案は[設計レビューの詳細](docs/design-details/review-details.md)を参照。PM連携を後に回す順序は未決。
+追加レビューは[UF-12〜24](docs/reviews/v0.3/user-feedback.md)、判断は[D-14〜28](docs/governance/decisions.md)、改訂候補は[proposals.md](docs/reviews/v0.3/proposals.md)を参照。旧節番号の対応は内容から復元した。第1回のCP-03は依頼記録の単位と効力の範囲を確定した（D-21、UF-20）。C1〜C3合同レビューで境界、責務配置、越境協調、工程内の承認を確定した（D-22・D-23、UF-21）。C4の検証の分担、候補生成、証跡再利用を確定した（D-24・D-25、UF-22）。C5の証跡適用・提供固有の確認、Gate 3への引き渡しを確定した（D-26・D-27、UF-23）。手順・事例・保留案は[設計レビューの詳細](docs/design-details/review-details.md)を参照。PM連携を後に回す順序は未決。
 
 | 議題 | 決めること | 関連 |
 |---|---|---|
@@ -32,7 +32,7 @@
 | Project Management | WBS / Work Package / Task / Dependency Graphの分離、C4内か横断Orchestration Planeか、書き込み範囲・共有リソース・完了条件・安全な並列性 | REV-07〜08、GAP-07 |
 | Verification | [検証の分担・候補・証跡の契約](docs/clusters/04-implementation.md#c4レビュー後の確定方針)を反映済み。実行手順・詳細Schema・細かな失効は別途 | REV-09〜12、GAP-08〜10 |
 | Assurance | [証跡適用とGate 3の成果物契約](docs/clusters/05-assurance.md#c5レビュー後の確定方針)は確定。Release Policy、全件チェックと公開条件は保留 | REV-13〜15、D-16・26・27、GAP-10〜13 |
-| 統合概念と残存GAP | Objective/Capability、Stakeholder/Actor、Concept、Interaction、Risk/EIR、Acceptance Criterionなど意味・粒度の差異、生成元の欠落 | REV-16、GAP-01〜03、concept-audit |
+| 統合概念と残存GAP | Actorの生成元は[C2で確定](docs/clusters/02-behavior.md#actorの配置)。残りはRiskの入出力、Interactionの意味、Acceptance Criterionなどの工程間の接続 | REV-16、GAP-01〜03、concept-audit |
 | 統合チェック | 採否を反映した全クラスタの入出力・プロセス依存、ゲート数、共通契約・横断機構を再評価してv0.4のレビュー案を作る | 全REV/GAP |
 
 特にKnowledge中心設計ではユーザー介入を追加することと、必須確認回数を増やさないことの両立を検討する。並列性の議題ではWBSの網羅性と依存グラフの実行可能性を混同しない。Verificationの名称はユーザーの機械実行可能性の定義を守る。Agentの主観評価をEvidenceに置き換えない。
