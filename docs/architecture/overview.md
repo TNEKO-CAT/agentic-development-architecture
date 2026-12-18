@@ -101,5 +101,6 @@ v0.3の段階ではOrchestration Plane / Verification Infrastructureは独立し
 - [Control Plane：依頼と回答の正本](../governance/control-plane.md#依頼記録の単位cp-03確定方針)（D-21）
 - [C3：知識境界・責務配置・工程中の承認](../clusters/03-structural.md#c3レビュー後の確定方針)（D-22・D-23）
 - [C4：検証の分担・候補と証跡の引き渡し](../clusters/04-implementation.md#c4レビュー後の確定方針)（D-24・D-25）
+- [C5：提供候補への証跡適用とGate 3への引き渡し](../clusters/05-assurance.md#c5レビュー後の確定方針)（D-26・D-27）
 
 [意思決定台帳](../governance/decisions.md)は採否と理由を記録する。作業手順・例・保留案は[設計レビューの詳細](../design-details/review-details.md)に分ける。

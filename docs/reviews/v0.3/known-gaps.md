@@ -14,9 +14,9 @@ v0.3原案の入出力を復元して見つかった13項目。設計で対応�
 | GAP-08 | Implementation | 設計上の責務を明確化：C4が自動判定できる検証資産を生成（D-24）。実行可能性を担保する具体手順は未決 |
 | GAP-09 | Implementation | 設計上の契約を明確化：証跡を候補の版・対象と条件に対応付ける（D-24・25）。識別方法と細かな失効規則は未決 |
 | GAP-10 | Implementation | 生成元を設計上明確化：C4が最終ソースとビルド定義から候補を生成（D-24）。C5の配布用成果物との関係は引き続き検討 |
-| GAP-11 | Assurance | C4との検証範囲の重複 |
-| GAP-12 | Assurance | Assurance Reportの生成プロセスが存在しない |
-| GAP-13 | Assurance | 自動検証と外部評価が区別されていない |
+| GAP-11 | Assurance | 設計上対応：C4が仕様・設計への適合性の証跡を生成し、C5は提供候補への適用評価と提供固有の確認を担当（D-26） |
+| GAP-12 | Assurance | 設計上の生成責任を明確化：C5が提供候補の版に対応したAssurance Reportを作成しGate 3へ渡す（D-27）。内部手順は未決 |
+| GAP-13 | Assurance | 設計上対応：Reportで機械検証の証跡と外部Evaluationを区別し、評価がなければ未評価（D-27） |
 
 参照：[C3の確定方針](../../clusters/03-structural.md#c3レビュー後の確定方針)、[原案のデータフロー図（HTML）](dataflow.html)、[現行ベースライン](../../architecture/overview.md)。
 

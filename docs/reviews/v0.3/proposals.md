@@ -1,6 +1,6 @@
 # v0.3 — 次版への変更候補（未反映）
 
-[追加レビュー UF-12〜22](user-feedback.md)を踏まえた変更候補。採否は[変更候補台帳](change-register.md)、確定した方針は[意思決定台帳](../../governance/decisions.md)を参照。明示的に確定した方針以外の具体的な手順・型・例は未承認。v0.3のベースラインと[現状図](dataflow.html)は維持する。
+[追加レビュー UF-12〜23](user-feedback.md)を踏まえた変更候補。採否は[変更候補台帳](change-register.md)、確定した方針は[意思決定台帳](../../governance/decisions.md)を参照。明示的に確定した方針以外の具体的な手順・型・例は未承認。v0.3のベースラインと[現状図](dataflow.html)は維持する。
 
 ## A. Control Planeとダッシュボード（REV-01〜03）
 
@@ -230,6 +230,8 @@ Status例：passed / failed / error / blocked / not_run / stale。後4種をpass
 C4はTest、Verification Definition、Evidence、Traceability、Design Conformanceをレビュー資産として出力する。通常の人間レビューは不要。外部API変更や実装時にしか判明しない実現可能性の問題は起こり得るので、すべて上流設計の過失とは限らない。EIR / Change Requestで正しい上位境界へ戻す。
 
 ## E. Assuranceの再構成（REV-13〜15）
+
+採用された責務とGate 3への成果物契約は[C5の確定方針](../../clusters/05-assurance.md#c5レビュー後の確定方針)を参照。以下は工程設計の参考案で、Release Policyや公開条件・詳細な評価規則は未確定。
 
 C4は仕様・設計に適合する実装を作る。C5は特定の最終成果物を提供できるだけの証跡が揃っているか評価する。新しい検証手法を無条件に再定義・再実行するのではなく、Evidenceの再利用・不足分の実行・外部評価を統合する案。
 
