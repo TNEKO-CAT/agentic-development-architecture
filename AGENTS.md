@@ -4,7 +4,7 @@
 
 ## 開始時
 
-`HANDOFF.md`、`docs/governance/decisions.md`、`docs/architecture/overview.md`、関連するレビュー／クラスタ文書を読む。`git status`と`git log`を確認する。現行v0.3、ユーザー明示方針、未承認提案を区別する。設計作業の対象に関係する文書を選んで読む。
+`HANDOFF.md`、`docs/governance/decisions.md`、`docs/architecture/overview.md`、関連するレビュー／クラスタ文書を読む。`git status`と`git log`を確認する。承認済みのv0.4概念設計、比較用のv0.3原案、未承認の提案を区別する。設計作業の対象に関係する文書を選んで読む。
 
 ## 必須原則
 

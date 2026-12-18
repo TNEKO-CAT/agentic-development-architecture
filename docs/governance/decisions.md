@@ -44,11 +44,12 @@
 
 D-08〜11の具体的な工程・型・実行方式の採否は [変更候補台帳](../reviews/v0.3/change-register.md) を参照する。D-12は当面の進行順序であり、将来の情報モデル設計を禁止するものではない。
 
-## 作業ベースライン（全詳細の承認を意味しない）
+## 承認済みのベースライン
 
-- v0.3の2領域、5クラスタ、29プロセス、3レビューゲート、Control Planeを現行設計案として保持する。
+- 現行の版は[v0.4の概念設計](../architecture/overview.md)。対象は `bd98335` までの設計本体と工程間の通し確認であり、D-01〜35の個別決定は変更しない。
+- C1〜C5、3つのGate、Control Planeと、その成果物・承認・通常依存・差し戻しの設計を含む。v0.3の原案は比較用に残す。
 - SDDを全体思想、BDD / DDD / RDD / ADD / Modular Design / TDD等を統合元として扱う。
-- SSOT、Traceability、Artifact-Driven、Human Authority、Evidence-Based、Deep Workflowを維持する設計案。
-- 最新レビューで指摘した問題は未修正。Orchestration Plane、Verification Infrastructure、Knowledge Boundaryの具体的な順序と介入方法は提案。Requestの分類はD-18で決定し、具体的な型は未定義。
+- SSOT、Traceability、Artifact-Driven、Human Authority、Evidence-Based、Deep Workflowを維持する。
+- PM／Orchestrationの接続、Verification Infrastructure、Release Policy、正式Schema、詳細な手順と実装は、後続の検討または実施として扱う。
 
 次に新たな方針・採否が決まった場合は台帳と関連仕様を更新し、Gitコミットに判断理由と参照IDを残す。既存の判断を覆す場合は上書きだけで済ませず、変更理由と影響を記録する。
