@@ -5,7 +5,7 @@
 | ID | 対象 | 内容 | 状態 |
 |---|---|---|---|
 | REV-01 | Control Plane | 外部依頼と回答の一律管理、個別決定と成果物承認の分離 | 方針確定（D-07・17・19） |
-| REV-02 | Control Plane | External Inputの4種類を区別し、通常は対話不要で回答 | D-14・17・20。回答数と差し戻しはCP-03で継続 |
+| REV-02 | Control Plane | External Inputの4種類を区別し、通常は対話不要で回答。発行時に1依頼1ファイルへ分け、依頼と結果を記録 | 方針確定（D-14・17・20・21）。正式Schema、回答・差し戻しの詳細は未決 |
 | REV-03 | Control Plane | 共通Requestと5種類の要求行為 | 分類確定（D-18）。正式Schemaは未決 |
 | REV-04 | Structural | KnowledgeとOwnershipの分離 | 不採用。Knowledge Ownershipを維持（D-15） |
 | REV-05 | Structural | Knowledge Ownershipの候補とBehavior由来の責務を照合し、配置とCollaborationを導出 | 提案（D-08・15、GAP-04〜06） |

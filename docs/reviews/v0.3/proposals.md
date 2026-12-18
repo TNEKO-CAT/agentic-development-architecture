@@ -1,10 +1,10 @@
 # v0.3 — 次版への変更候補（未反映）
 
-[追加レビュー UF-12〜19](user-feedback.md)を踏まえた変更候補。採否は[変更候補台帳](change-register.md)、確定した方針は[意思決定台帳](../../governance/decisions.md)を参照。以下の具体的な手順・型・例は未承認。v0.3の正本と[現状図](dataflow.html)は維持する。
+[追加レビュー UF-12〜20](user-feedback.md)を踏まえた変更候補。採否は[変更候補台帳](change-register.md)、確定した方針は[意思決定台帳](../../governance/decisions.md)を参照。明示的に確定した方針以外の具体的な手順・型・例は未承認。v0.3のベースラインと[現状図](dataflow.html)は維持する。
 
 ## A. Control Planeとダッシュボード（REV-01〜03）
 
-External Inputの種類（D-14）、永続管理の範囲（D-17）、Requestで相手に求める行為（D-18）を区別する。通常は直接回答でき、個別決定と成果物の承認を区別する（D-19〜20）。回答数と差し戻し方式は未決。
+External Inputの種類（D-14）、永続管理の範囲（D-17）、Requestで相手に求める行為（D-18）を区別する。通常は直接回答でき、個別決定と成果物の承認を区別する（D-19〜20）。CP-03では会話を継続しつつ、独立して回答を確定できる依頼を発行した時点で1依頼1ファイルに分ける[設計方針](../../governance/control-plane.md#依頼記録の単位cp-03確定方針)が確定した（D-21）。正式Schema、回答や差し戻しの詳細は未決。
 
 | External Inputの種類 | 表すもの | 請求書の例 |
 |---|---|---|
@@ -73,7 +73,7 @@ authority:
   role: project_owner
 ```
 
-Request、Response、Authority、Resolution Recordを分離する。対象バージョンとdigestを固定し、変更後の内容に古い承認を適用しない。Decision Proposal / Alternative / Decision / Approval / Decision Recordも区別する。権限・認証・監査・再承認規則は未設計。
+Request、Response、Authority、Resolution Recordは概念上区別する案。別個の正本ファイルを意味せず、依頼と対応する回答・結果はD-21に従って同じファイルに保持する。対象バージョンとdigestを固定し、変更後の内容に古い承認を適用しない。Decision Proposal / Alternative / Decision / Approval / Decision Recordも区別する。権限・認証・監査・再承認規則は未設計。
 
 ## C2からC3・C4へ渡すAcceptance Criterion（UF-13、REV-16）
 

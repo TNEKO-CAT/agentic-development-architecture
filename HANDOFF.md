@@ -23,11 +23,11 @@
 
 ## 3. 次に決めたいこと（v0.4レビュー対応）
 
-追加レビューは[UF-12〜19](docs/reviews/v0.3/user-feedback.md)、判断は[D-14〜20](docs/governance/decisions.md)、改訂候補は[proposals.md](docs/reviews/v0.3/proposals.md)を参照。旧節番号の対応は内容から復元した。第1回の残件はCP-03。第2〜4回（C1、C2、C3の知識境界と責務配置）はまとめて確認する。PM連携を後に回す順序は未決。
+追加レビューは[UF-12〜20](docs/reviews/v0.3/user-feedback.md)、判断は[D-14〜21](docs/governance/decisions.md)、改訂候補は[proposals.md](docs/reviews/v0.3/proposals.md)を参照。旧節番号の対応は内容から復元した。第1回のCP-03は依頼記録の単位と効力の範囲を確定した（D-21、UF-20）。次は第2〜4回（C1、C2、C3の知識境界と責務配置）をまとめて確認する。PM連携を後に回す順序は未決。
 
 | 議題 | 決めること | 関連 |
 |---|---|---|
-| Control Plane | 回答数、双方向の差し戻し、集約・解消条件、ダッシュボードとの責務境界 | REV-01〜03、D-06〜07・14・17〜20 |
+| Control Plane | 正式Schema、回答・差し戻しの詳細、解消条件、ダッシュボードとの責務境界 | REV-01〜03、D-06〜07・14・17〜21 |
 | Structural Engineering | Knowledge Ownershipを維持し、知識境界への介入の粒度、Behaviorに基づく責務導出、Collaborationの生成元、境界と契約の反復、Structural Unitの種別保持を検討 | REV-04〜06、D-15、GAP-04〜06 |
 | Project Management | WBS / Work Package / Task / Dependency Graphの分離、C4内か横断Orchestration Planeか、書き込み範囲・共有リソース・完了条件・安全な並列性 | REV-07〜08、GAP-07 |
 | Verification | 仕様側の合格条件と実行可能検証の区別、Method / Artifact / Oracle / Adapter / Evidenceの責務、検証資産の生成タイミング、実行結果と成果物バージョンの対応、失効、検証有効性 | REV-09〜12、GAP-08〜10 |
