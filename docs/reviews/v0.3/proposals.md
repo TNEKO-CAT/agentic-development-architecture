@@ -1,10 +1,10 @@
 # v0.3 — 次版への変更候補（未反映）
 
-[追加レビュー UF-12〜19](user-feedback.md)を踏まえた変更候補。採否は[変更候補台帳](change-register.md)、確定した方針は[意思決定台帳](../../governance/decisions.md)を参照。以下の具体的な手順・型・例は未承認。v0.3の正本と[現状図](dataflow.html)は維持する。
+[追加レビュー UF-12〜23](user-feedback.md)を踏まえた変更候補。採否は[変更候補台帳](change-register.md)、確定した方針は[意思決定台帳](../../governance/decisions.md)を参照。明示的に確定した方針以外の具体的な手順・型・例は未承認。v0.3のベースラインと[現状図](dataflow.html)は維持する。
 
 ## A. Control Planeとダッシュボード（REV-01〜03）
 
-External Inputの種類（D-14）、永続管理の範囲（D-17）、Requestで相手に求める行為（D-18）を区別する。通常は直接回答でき、個別決定と成果物の承認を区別する（D-19〜20）。回答数と差し戻し方式は未決。
+External Inputの種類（D-14）、永続管理の範囲（D-17）、Requestで相手に求める行為（D-18）を区別する。通常は直接回答でき、個別決定と成果物の承認を区別する（D-19〜20）。CP-03では会話を継続しつつ、独立して回答を確定できる依頼を発行した時点で1依頼1ファイルに分ける[設計方針](../../governance/control-plane.md#依頼記録の単位cp-03確定方針)が確定した（D-21）。正式Schema、回答や差し戻しの詳細は未決。
 
 | External Inputの種類 | 表すもの | 請求書の例 |
 |---|---|---|
@@ -15,7 +15,7 @@ External Inputの種類（D-14）、永続管理の範囲（D-17）、Requestで
 
 **2.2の要注意点（UF-13）**。C2の統合表でQuestionをそのままExternal Input Requestに置換すると、既存の根拠で解ける疑問まで外部送信される。分類と送信は別の判断になる。C2のConsistency Analysisで根拠・委譲範囲を確認し、外部対応が必要な不足だけをControl Planeへ渡す。同じ不足に関する複数の疑問はまとめられる。回答後は不足ごとに解消を確認し、対応する処理だけを再開する。定例の承認要求は疑問の発生を条件としない。
 
-Execution Planeから構造化された要求をControl Planeへ提出し、API / EventでManagement Dashboardへ渡す。ユーザーの回答・承認をControl Planeで記録し、Agentの依存処理を再開する。
+Execution Planeから構造化された要求をControl Planeへ提出し、API / EventでManagement Dashboardへ渡す。ユーザーの回答・承認をControl Planeで記録する。該当処理の再開は[不足の解消確認と再開](../../governance/control-plane.md#不足の解消確認と再開)の条件に従う（D-35）。
 
 | 共通Requestの分類（D-18） | 要求する行為 |
 |---|---|
@@ -73,9 +73,11 @@ authority:
   role: project_owner
 ```
 
-Request、Response、Authority、Resolution Recordを分離する。対象バージョンとdigestを固定し、変更後の内容に古い承認を適用しない。Decision Proposal / Alternative / Decision / Approval / Decision Recordも区別する。権限・認証・監査・再承認規則は未設計。
+Request、Response、Authority、Resolution Recordは概念上区別する案。別個の正本ファイルを意味せず、依頼と対応する回答・結果はD-21に従って同じファイルに保持する。対象バージョンとdigestを固定し、変更後の内容に古い承認を適用しない。Decision Proposal / Alternative / Decision / Approval / Decision Recordも区別する。権限・認証・監査・再承認規則は未設計。
 
 ## C2からC3・C4へ渡すAcceptance Criterion（UF-13、REV-16）
+
+以下はレビュー時の提案。採用済みの範囲は[C2の確定方針](../../clusters/02-behavior.md#interactionと受け入れ条件)を参照（D-29・D-30）。
 
 **2.2の要注意点**。Behavior Exampleの期待結果は特定の前提・操作で観測する結果。Acceptance Criterionは対象範囲を受け入れるための条件。両者を同一視すると、例に登場した一点だけで全範囲を受け入れたり、逆に一例から未決定の一般則を作ったりする。
 
@@ -84,6 +86,8 @@ Request、Response、Authority、Resolution Recordを分離する。対象バー
 提案ではC2のAcceptance DefinitionがCapabilityの範囲、Rule、Invariant、Quality Requirementを参照し、Behavior Exampleと照合する。拒否と内容保持を別々に追跡できるようにし、複数の例から同じ条件を参照できるようにする。例のない条件は欠落候補として残す。Gate 1で範囲を確認し、C4は自動判定可能な条件の検証を構築する。受け入れ条件の存在だけで合格とはしない。
 
 ## B. Knowledge中心のStructural Engineering（REV-04〜06・16）
+
+この節の図は検討時の案。採用した工程順序、境界承認、C4への引き渡しは[C3の確定方針](../../clusters/03-structural.md#c3レビュー後の確定方針)が正本（D-22・D-23）。
 
 D-15に従い、Knowledge Ownershipの中で「何を、どこで所有・管理・隠蔽するか」を扱う。所有先が未決の段階では候補として比較する。Responsibilityは果たすべき役割・保証であり、調整・通知などもBehaviorから導出する。
 
@@ -103,7 +107,7 @@ flowchart TD
     E -. 知識の漏洩や変更の波及 .-> K
 ```
 
-ユーザーが介入するのはKnowledge Boundary（どの知識を同じ境界で所有・隠蔽するか）、Agentが最適化するのは必要な責務と具体的構造・公開契約。介入点を新しい常時必須ゲートにするかは未決。知識境界は物理モジュールと必ずしも1対1ではない。一つのモジュールが複数の知識境界を含んでもよい。Behaviorを責務導出の入力に残して責務欠落を防ぐ。
+ユーザーが介入するのはKnowledge Boundary（どの知識を同じ境界で所有・隠蔽するか）、Agentが最適化するのは必要な責務と具体的構造・公開契約。初回と承認済み境界の変更時に工程中の個別承認を行い、Gate 2は全体の承認に維持する（D-23）。知識境界は物理モジュールと必ずしも1対1ではない。一つのモジュールが複数の知識境界を含んでもよい。Behaviorを責務導出の入力に残して責務欠落を防ぐ。
 
 例：文書形式・項目抽出、妥当性・重複判定、承認規則・承認状態、永続化方式を知識境界の候補にする。CSVとExcelを別モジュールにする必然性はなく、変更理由・公開契約・品質を評価する。設計評価は比較であり、変更局所性の実証ではない。
 
@@ -114,6 +118,8 @@ flowchart TD
 例えば請求書の承認後に通知が必要でも、承認の戻り値に通知先や再送回数まで載せると通知方式の変更が呼び出し側へ波及する。受け入れ条件が「通知依頼の受付まで」ならその保証を明記し、キューや再送方式は隠す。「相手への到達まで」なら受付だけで成功にできない。完了を観測する方法を協調先と再検討する。保証水準が仕様にない場合はC2に戻す。内部方式の変更で利用側の修正が必要になる場合は境界を再評価する。
 
 ## C. Project Management / Orchestration（REV-07〜08）
+
+本体では成果物と承認の依存を明示する。PM／Orchestrationの導入は本体完成後の接続工程とし、以下は将来の接続・配置の検討案とする。
 
 UF-16を受け、先に各クラスタの成果物、依存、変更可能範囲、完了条件をPMツールに依存せず定義する案を推奨する。手法が単独で成立してから、成果物の範囲をWork Packageへ、実行活動をTaskへ、前提関係を依存グラフへ対応付ける。並列実行の安全性は引き続き検討対象とし、配置は保留する。後から対応付けにくい依存を見落とすリスクがあるため、設計中も共有資源と書き込み範囲は点検する。
 
@@ -148,6 +154,8 @@ completion:
 配置、実行単位、変更単位、状態遷移、競合制御、再計画、リソース制限は未確定。良いモジュール境界は並列実装を助けるが、並列可能性を保証するものではない。
 
 ## D. 実行可能なVerification（REV-09〜12）
+
+採用された責務と証跡の契約は[C4の確定方針](../../clusters/04-implementation.md#c4レビュー後の確定方針)を参照。以下は詳細検討の出発点であり、実行順・正式Schema・失効ルール・公開条件を確定しない。
 
 ### 要件から検証環境を導く案（UF-17、旧7.4の対応先は推定）
 
@@ -226,6 +234,8 @@ Status例：passed / failed / error / blocked / not_run / stale。後4種をpass
 C4はTest、Verification Definition、Evidence、Traceability、Design Conformanceをレビュー資産として出力する。通常の人間レビューは不要。外部API変更や実装時にしか判明しない実現可能性の問題は起こり得るので、すべて上流設計の過失とは限らない。EIR / Change Requestで正しい上位境界へ戻す。
 
 ## E. Assuranceの再構成（REV-13〜15）
+
+採用された責務とGate 3への成果物契約は[C5の確定方針](../../clusters/05-assurance.md#c5レビュー後の確定方針)を参照。以下は工程設計の参考案で、Release Policyや公開条件・詳細な評価規則は未確定。
 
 C4は仕様・設計に適合する実装を作る。C5は特定の最終成果物を提供できるだけの証跡が揃っているか評価する。新しい検証手法を無条件に再定義・再実行するのではなく、Evidenceの再利用・不足分の実行・外部評価を統合する案。
 

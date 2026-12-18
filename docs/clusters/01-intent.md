@@ -28,10 +28,19 @@ GORE、Requirements Engineering、Impact Mapping、Quality Attribute Analysisの
 | Intent Resolution | 課題・欲求・背景 | Objective、Stakeholder |
 | Value Definition | Objective・現状の課題 | Success Criterion |
 | Capability Derivation | Objective・Stakeholder | Capability |
-| Constraint Resolution | Capability・利用環境 | Scope、Constraint |
+| Constraint Resolution | Objective・Success Criterion・Capability・利用環境 | Scope、Constraint、要求上のRisk（該当する場合） |
 | Quality Definition | Objective・利用環境・制約 | Quality Requirement |
 
 ## 境界とレビュー
 
-C2へ渡すRequirementsには目的、成功条件、機能・品質要求、スコープ、制約、ステークホルダーが含まれる。C1の単独承認は通常不要。Gate 1でC2の成果物と合わせて目的・要求・範囲の妥当性を確認する。
+C2へ渡すRequirementsには目的、成功条件、機能・品質要求、スコープ、制約、ステークホルダーと、該当する要求上のRiskが含まれる。Requirements SpecificationはC1の独立した正本・出力であり、C2はその版を参照する。[Gate 1](../architecture/overview.md#gate-1の承認と仕様成果物)ではC2のApplication Specificationの対応版と一度に承認する。C1単独の必須ゲートは追加しない（D-32）。
 
+### C2との主体の区別
+
+C1が渡すのは、目的や成果の影響を受けるStakeholderの情報。仕様上の役割としてActorを置くか、その役割をどう区別するかは[C2](02-behavior.md#actorの配置)で扱う（D-28）。
+
+### Riskの担当と受け渡し
+
+[D-31](../governance/decisions.md)で確定。C1はObjective・Success Criterion・Scopeの達成や成立を脅かすRiskを、既存のConstraint ResolutionでRequirements Specificationに記録する。C2はRequirementsを通じて、挙動や受け入れ条件に関係するRiskを参照する。専用の成果物や承認は追加しない。
+
+各工程が、自身の判断に影響するRiskを担当する。後工程で見つかったRiskは、その工程で扱えるならそこで扱い、承認済みの上流判断を変える必要がある場合だけ、Control Planeを通じて該当する工程に戻す。Riskは判断対象への阻害要因であり、事実の不足（Information Gap）や、その解消を外部に依頼するRequestとは区別する。

@@ -1,8 +1,10 @@
 # C3 — Structural Engineering (v0.3)
 
+この文書はv0.3原案と、[レビュー後の確定方針](#c3レビュー後の確定方針)を分けて記録する。現在の設計作業では確定方針を優先する。
+
 ## 公開契約
 
-- Input: Application Specification, Design Context, Change Drivers
+- Input: Gate 1で承認済みのApplication Specificationと対応するRequirements Specification、Design Context（現実の変更予定や制約など）
 - Output: Software Design Specification
 - External Inputs: 既存技術環境、外部システムの契約、現実的な変更予定、セキュリティ・性能・運用制約
 
@@ -38,7 +40,7 @@ Responsibilityから直接Structural Unitを生成せず、必要なKnowledgeと
 
 境界と公開契約は同時に反復設計する。Semantic Contextとは区別する。Structural UnitはSubsystem、Component、Package、Moduleなどを再帰的な共通抽象で扱う案。実際の言語、実行時、デプロイ単位への対応付けが別途必要。すべての内部要素を承認対象にしない。
 
-## 内部プロセス（6）
+## 内部プロセス（v0.3原案、6工程）
 
 | Process | Input | Output |
 |---|---|---|
@@ -53,3 +55,12 @@ Responsibilityから直接Structural Unitを生成せず、必要なKnowledgeと
 ## Gate 2 — Design
 
 ユーザーは全体構造・重要な判断、モジュール境界とパッケージ構造、所有・隠蔽する知識、公開契約・依存関係、変更影響とトレードオフを承認する。設計時点の評価は実装時の証明ではない。承認済みの境界内で内部設計をAgentへ委譲する。
+
+## C3レビュー後の確定方針
+
+[D-22・D-23](../governance/decisions.md)で確定。上はv0.3原案。この節は承認済みの責務・成果物契約を定める。作業手順と例は[C3の工程詳細](../design-details/review-details.md#c3の工程と境界レビュー)を参照。
+
+- **知識境界と責務配置**：Application Specificationなどから必要な責務を先に洗い出す。現実の変更予定や制約をDesign Contextから受け取り、C3内で分析した結果をChange Driverとして扱う。同じ変更理由で変わる知識を一つの境界にまとめた後、Agentが責務を配置する。境界をまたぐ協調はInterfaceで表す。
+- **人の介入**：Agentが主要責務を仮配置した境界案を作り、初回と承認済み境界の変更時にユーザーがC3工程内で境界を個別に承認する。Gate 2では同じ判断をやり直さず、設計への反映と責務・公開契約・依存関係の全体整合を承認する。Gateは追加しない。
+- **C4への成果物契約**：Software Design Specificationに、仕様上の責務、担当境界、必要な公開契約、適合を確認する観点の対応を残す。未割当や矛盾はC3で解消し、C4は承認済みの割当を変更せず[実装・検証に引き継ぐ](04-implementation.md#c3からの引き渡し)。
+- **依存関係**：通常の確定成果物の依存は非循環とし、候補の内部反復とは区別する。既決境界・公開契約の変更はC3へ、仕様の変更は該当する上流工程へ差し戻す。
