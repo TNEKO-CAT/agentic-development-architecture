@@ -30,7 +30,7 @@
 
 ## C1・C2の情報モデル
 
-Riskの入出力と受け入れ条件をどこで確定するかは、工程間の契約として引き続きアーキテクチャで扱う。Interactionの細分類・属性、シナリオと受け入れ条件の具体的な対応表や記法は情報モデルで具体化する。Actorの配置は[C2の確定方針](../clusters/02-behavior.md#actorの配置)を参照。[既知の設計欠落](../reviews/v0.3/known-gaps.md)
+Riskの入出力は引き続きアーキテクチャで扱う。要求と結果、受け入れ条件と具体例の区別は[C2で確定](../clusters/02-behavior.md#interactionと受け入れ条件)。Interactionの細分類・属性、シナリオと受け入れ条件の具体的な対応表や記法は情報モデルで具体化する。Actorの配置は[C2の確定方針](../clusters/02-behavior.md#actorの配置)を参照。[既知の設計欠落](../reviews/v0.3/known-gaps.md)
 
 ## C4の検証設計
 

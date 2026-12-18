@@ -34,6 +34,8 @@
 | D-26 | C5はC4の版付き候補と証跡を受け取り、提供候補への適用可否・不足と、配布・運用に固有の確認を担当する。不足は該当工程へ戻す | UF-23（1B）。C4の検証責任と重複させず、異なる対象・条件に証跡を流用しない。[C5の確定方針](../clusters/05-assurance.md#c5レビュー後の確定方針)参照 |
 | D-27 | C5はRelease Candidateと対象版のAssurance ReportをGate 3へ渡す。機械検証の証跡、外部Evaluation、既知の制限・未確認事項を区別し、提供可否は人が承認する | UF-23（2B）。承認者が版と根拠を突き合わせられる形に集約する。外部評価やC5の判定は提供承認を代替しない（D-19） |
 | D-28 | ActorはC2の仕様要素として維持し、権限・挙動・外部との契約に関わる場合だけC2がApplication Specificationに定義する。C1のStakeholderと区別し、独立した必須成果物にはしない | UF-24。役割が必要な仕様では明示し、不要な挙動では架空の主体や未定義の必須入力を作らない。[C2の確定方針](../clusters/02-behavior.md#actorの配置)参照 |
+| D-29 | C2がApplication Specificationで要求と結果・発生事実を区別し、挙動に関わる場合は参照要求と状態変更要求を区別する | UF-25（1B）。後工程で要求の発行を結果の成立と取り違えない。[C2の確定方針](../clusters/02-behavior.md#interactionと受け入れ条件)参照 |
+| D-30 | C2は対象範囲のAcceptance Criterionと個別のBehavior Exampleを同じApplication Specificationの中で区別する。C3・C4はその条件を参照し、例から条件を逆算しない | UF-25（2B）。規則の正本を複製せず、例だけで条件が全範囲で成立したとみなさない。[C2の確定方針](../clusters/02-behavior.md#interactionと受け入れ条件)参照 |
 
 D-08〜11の具体的な工程・型・実行方式の採否は [変更候補台帳](../reviews/v0.3/change-register.md) を参照する。D-12は当面の進行順序であり、将来の情報モデル設計を禁止するものではない。
 

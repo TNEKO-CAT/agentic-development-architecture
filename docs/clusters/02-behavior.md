@@ -1,6 +1,6 @@
 # C2 — Behavior Engineering (v0.3)
 
-[レビュー後のActorの確定方針](#actorの配置)はv0.3原案より優先する。
+[Actorの配置](#actorの配置)と[Interaction・受け入れ条件の確定方針](#interactionと受け入れ条件)はv0.3原案より優先する。
 
 ## 公開契約
 
@@ -34,10 +34,10 @@ Ruleは一般則、Behavior Exampleは具体例。例えばRULE-001「承認済�
 | Process | Input | Output |
 |---|---|---|
 | Semantic Discovery | Requirements・外部業務知識 | Concept、Rule、Invariant、Semantic Context |
-| Interaction Discovery | Capability・Actor・利用環境 | Interaction、Scenario |
+| Interaction Discovery | Capability・利用環境・定義済みのActor（該当する場合） | Interaction、Scenario |
 | Lifecycle Resolution | Concept・Rule・Scenario | State、Transition、Event |
 | Behavior Derivation | Interaction・State・Rule | Behavior Example |
-| Acceptance Definition | Behavior・Quality Requirement | Acceptance Criterion |
+| Acceptance Definition | Capabilityの対象範囲、該当するRule、Invariant、Quality Requirement（Behavior Exampleは照合に用いる） | Acceptance Criterion |
 | Consistency Analysis | 上記すべて | 矛盾・欠落・External Input Request |
 
 状態・挙動から新しい業務ルールが必要になればSemantic Discoveryへ戻る。Commandは要求、Eventは発生事実として区別する。
@@ -48,9 +48,9 @@ Ruleは一般則、Behavior Exampleは具体例。例えばRULE-001「承認済�
 |---|---|
 | Objective / Capability | なぜ、何を作るか |
 | Concept / Rule | 扱う世界と業務上の判断基準 |
-| Scenario / Interaction | どう利用するか |
+| Scenario / Interaction | どの要求を受け、どの結果や状態変化が生じるか |
 | State / Behavior | どの条件でどう振る舞うか |
-| Acceptance Criterion | 何をもって正しいとするか |
+| Acceptance Criterion | 対象範囲に対して何を満たすべきか |
 
 内部パッケージ・技術選択はまだ承認対象ではない。
 
@@ -58,4 +58,12 @@ Ruleは一般則、Behavior Exampleは具体例。例えばRULE-001「承認済�
 
 [D-28](../governance/decisions.md)で確定。ActorはC2の仕様要素として残す。C1のRequirements SpecificationにあるStakeholderと利用文脈を根拠に、誰・何が関わるかによって権限・挙動・外部との契約が変わる場合に、C2の仕様設計でActorを定義し、Application Specificationの該当するScenarioやInteractionに対応付ける。StakeholderをすべてActorに変換せず、外部システムも必要に応じて扱う。
 
-ActorはC1やC2への必須の事前入力でも、独立した成果物でもない。Actorを区別する必要のない挙動には要求しない。必要なのに確定できない場合は不要と扱わず、根拠を確認し、必要なら外部入力を求める。原案のInteraction DiscoveryにあるActorはC2で定義した場合のみ参照する。
+ActorはC1やC2への必須の事前入力でも、独立した成果物でもない。Actorを区別する必要のない挙動には要求しない。必要なのに確定できない場合は不要と扱わず、根拠を確認し、必要なら外部入力を求める。Interaction DiscoveryはC2で定義したActorが該当する場合のみ参照する。
+
+## Interactionと受け入れ条件
+
+[D-29・D-30](../governance/decisions.md)で確定。どちらもApplication Specificationに定め、後工程で意味を推測して補わない。
+
+- **Interactionと結果（D-29）**：C2は何を要求したかと、その要求に対して何が起きたかを区別する。参照要求と状態変更要求の違いが挙動に関わる場合は仕様に明示する。Eventは既に起きた事実を表し、変更要求があっただけで更新が成立したとはしない。例えば、承認済み請求書への編集要求を拒否した場合、拒否は結果だが更新は起きない。
+- **Acceptance CriterionとBehavior Example（D-30）**：C2が、対象範囲で満たす条件と、その条件を具体化した例を同じ仕様書に区別して記す。条件は該当するRule等を参照し、規則の正本を複製しない。例は条件を説明・照合するために使い、条件の正本や検証証跡にはしない。金額変更を拒否した一例と、編集全般を拒否して内容を維持する条件とは別である。
+- **後工程への引き渡し**：[C3](03-structural.md#c3レビュー後の確定方針)は仕様上の要求・結果と条件を必要な公開契約や適合の観点に反映し、[C4](04-implementation.md#c4レビュー後の確定方針)は承認済み仕様・設計を根拠に検証する。仕様の意味や条件に不足があればC2へ戻し、条件は明確だが検証が不足する場合はC4で扱う。既存のゲートと承認の分担は変えない。

@@ -77,6 +77,8 @@ Request、Response、Authority、Resolution Recordは概念上区別する案。
 
 ## C2からC3・C4へ渡すAcceptance Criterion（UF-13、REV-16）
 
+以下はレビュー時の提案。採用済みの範囲は[C2の確定方針](../../clusters/02-behavior.md#interactionと受け入れ条件)を参照（D-29・D-30）。
+
 **2.2の要注意点**。Behavior Exampleの期待結果は特定の前提・操作で観測する結果。Acceptance Criterionは対象範囲を受け入れるための条件。両者を同一視すると、例に登場した一点だけで全範囲を受け入れたり、逆に一例から未決定の一般則を作ったりする。
 
 例として「承認済み請求書の編集を拒否し、内容を保持する」というRuleがあるとする。金額変更を拒否した例だけでは、明細変更時の保持も、拒否された金額が実際に保存されていないことも確認できない。

@@ -6,7 +6,7 @@ v0.3原案の入出力を復元して見つかった13項目。設計で対応�
 |---|---|---|
 | GAP-01 | Intent | Riskの生成プロセスが定義されていない |
 | GAP-02 | Behavior | 設計上対応：Actorは必要な場合にC2で定義し、Application Specificationに置く（D-28）。C1からの必須入力ではない |
-| GAP-03 | Behavior | InteractionがCommand、Query、ユーザー操作等をどう区別するか未定義 |
+| GAP-03 | Behavior | 設計上対応：C2仕様で要求と結果・発生事実を区別し、挙動に関わる参照要求と変更要求を区別（D-29）。細分類と記法は後段 |
 | GAP-04 | Structural | 原案にCollaborationの生成元なし。設計上対応：C3で境界をまたぐシナリオと責務の仮配置から抽出し、Interfaceへ反映（D-22） |
 | GAP-05 | Structural | 原案では責務と知識の順序が不明瞭。設計上対応：必要な責務の洗い出しと、変更理由に基づく境界案への責務配置を区別（D-22） |
 | GAP-06 | Structural | 原案ではStructural UnitとPublic Contractの相互依存が不明瞭。設計上対応：境界候補・責務・契約をC3の内部で照合し、承認済みの一式を出力（D-22・D-23） |
