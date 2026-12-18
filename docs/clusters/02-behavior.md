@@ -6,6 +6,7 @@
 
 - Input: Requirements Specification, Domain Knowledge, Interaction Context
 - Output: Application Specification
+- C1のRequirementsに記録された[Risk](01-intent.md#riskの担当と受け渡し)のうち、挙動や受け入れ条件に関わるものを参照する。
 - External Inputs: 現実の業務ルール、用語の意味、状態遷移の許可条件、例外判断、UI / UXに関する製品判断
 
 Use Case、DDD、BDD、ATDDの受け入れ条件、Event Modeling、Specification by Example、Example Mapping、必要に応じUXを集約する。BDD AutomationはC4へ。

@@ -36,6 +36,7 @@
 | D-28 | ActorはC2の仕様要素として維持し、権限・挙動・外部との契約に関わる場合だけC2がApplication Specificationに定義する。C1のStakeholderと区別し、独立した必須成果物にはしない | UF-24。役割が必要な仕様では明示し、不要な挙動では架空の主体や未定義の必須入力を作らない。[C2の確定方針](../clusters/02-behavior.md#actorの配置)参照 |
 | D-29 | C2がApplication Specificationで要求と結果・発生事実を区別し、挙動に関わる場合は参照要求と状態変更要求を区別する | UF-25（1B）。後工程で要求の発行を結果の成立と取り違えない。[C2の確定方針](../clusters/02-behavior.md#interactionと受け入れ条件)参照 |
 | D-30 | C2は対象範囲のAcceptance Criterionと個別のBehavior Exampleを同じApplication Specificationの中で区別する。C3・C4はその条件を参照し、例から条件を逆算しない | UF-25（2B）。規則の正本を複製せず、例だけで条件が全範囲で成立したとみなさない。[C2の確定方針](../clusters/02-behavior.md#interactionと受け入れ条件)参照 |
+| D-31 | Riskは各工程が自身の判断に関わるものを担当する。C1は目的・成功条件・範囲に関わるRiskをRequirementsに記録し、後工程は上流判断を変えるときだけ該当工程に戻す | UF-26。Riskを不足情報や外部へのRequestと区別する。[C1の確定方針](../clusters/01-intent.md#riskの担当と受け渡し)を参照 |
 
 D-08〜11の具体的な工程・型・実行方式の採否は [変更候補台帳](../reviews/v0.3/change-register.md) を参照する。D-12は当面の進行順序であり、将来の情報モデル設計を禁止するものではない。
 

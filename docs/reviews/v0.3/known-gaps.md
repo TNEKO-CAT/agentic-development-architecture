@@ -4,7 +4,7 @@ v0.3原案の入出力を復元して見つかった13項目。設計で対応�
 
 | ID | クラスタ | 問題 |
 |---|---|---|
-| GAP-01 | Intent | Riskの生成プロセスが定義されていない |
+| GAP-01 | Intent | 設計上対応：C1の既存工程で要求上のRiskを特定し、Requirements Specificationの一部としてC2へ渡す（D-31） |
 | GAP-02 | Behavior | 設計上対応：Actorは必要な場合にC2で定義し、Application Specificationに置く（D-28）。C1からの必須入力ではない |
 | GAP-03 | Behavior | 設計上対応：C2仕様で要求と結果・発生事実を区別し、挙動に関わる参照要求と変更要求を区別（D-29）。細分類と記法は後段 |
 | GAP-04 | Structural | 原案にCollaborationの生成元なし。設計上対応：C3で境界をまたぐシナリオと責務の仮配置から抽出し、Interfaceへ反映（D-22） |

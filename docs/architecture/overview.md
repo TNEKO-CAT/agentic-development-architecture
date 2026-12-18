@@ -99,6 +99,7 @@ v0.3の段階ではOrchestration Plane / Verification Infrastructureは独立し
 上は比較用のv0.3ベースライン。採用済みの次版向け方針は以下の各本文を参照する。新しい版や全体の承認を意味しない。
 
 - [Control Plane：依頼と回答の正本](../governance/control-plane.md#依頼記録の単位cp-03確定方針)（D-21）
+- [C1：Riskの担当とRequirementsでの受け渡し](../clusters/01-intent.md#riskの担当と受け渡し)（D-31）
 - [C2：必要なActorを仕様設計で定義](../clusters/02-behavior.md#actorの配置)（D-28）
 - [C2：要求と結果、受け入れ条件と具体例を区別](../clusters/02-behavior.md#interactionと受け入れ条件)（D-29・D-30）
 - [C3：知識境界・責務配置・工程中の承認](../clusters/03-structural.md#c3レビュー後の確定方針)（D-22・D-23）
