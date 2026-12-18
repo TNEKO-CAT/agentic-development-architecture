@@ -103,6 +103,7 @@ v0.3の段階ではOrchestration Plane / Verification Infrastructureは独立し
 上は比較用のv0.3ベースライン。採用済みの次版向け方針は以下の各本文を参照する。新しい版や全体の承認を意味しない。
 
 - [Control Plane：依頼と回答の正本](../governance/control-plane.md#依頼記録の単位cp-03確定方針)（D-21）
+- [Control Plane：変更候補の着手と再承認の振り分け](../governance/control-plane.md#変更候補と再承認の振り分け)（D-33・D-34）
 - [Gate 1：C1・C2の独立した正本の対応版を承認](#gate-1の承認と仕様成果物)（D-32）
 - [C1：Riskの担当とRequirementsでの受け渡し](../clusters/01-intent.md#riskの担当と受け渡し)（D-31）
 - [C2：必要なActorを仕様設計で定義](../clusters/02-behavior.md#actorの配置)（D-28）
